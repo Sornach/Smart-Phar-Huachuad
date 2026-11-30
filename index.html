@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>สอนนับยา (Sorn-Nub-Ya) V4.5 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
+  <title>สอนนับยา (Sorn-Nub-Ya) V4.6 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -73,10 +73,14 @@
       box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.08);
     }
 
-    /* บังคับให้รูป QR Code คมชัดเวลาพิมพ์ */
-    .qr-box img, .qr-box canvas {
+    /* ป้องกัน qrcode.js แสดงเบิ้ล 2 อัน (ซ่อน canvas เหลือเฉพาะ img 1 อันคมชัด) */
+    .qr-box canvas {
+      display: none !important;
+    }
+    .qr-box img {
       display: block !important;
-      margin: 0 auto !important;
+      width: 105px !important;
+      height: 105px !important;
       image-rendering: pixelated;
     }
 
@@ -93,7 +97,7 @@
         margin: 0 !important;
         display: grid !important;
         grid-template-columns: repeat(3, 1fr) !important;
-        gap: 4mm !important;
+        gap: 3.5mm !important;
       }
       .no-print { display: none !important; }
       .qr-label-card {
@@ -153,7 +157,7 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-bold tracking-tight">สอนนับยา (Sorn-Nub-Ya)</h1>
-              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.5 Large QR Labels</span>
+              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.6 Right-Aligned Large QR</span>
             </div>
             <p class="text-xs text-teal-100/90 mt-0.5">ระบบบริหารคลังยาและตรวจนับเวชภัณฑ์ด้วย QR Code | รพ.สต.บ้านหัวชวด (01987)</p>
           </div>
@@ -683,14 +687,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: PRINT QR CODE SHELF LABELS (LARGE QR EDITION) -->
+    <!-- TAB 4: PRINT QR CODE SHELF LABELS (V4.6 RIGHT-ALIGNED LARGE QR) -->
     <!-- ===================================================================== -->
     <section id="view-labels" class="hidden space-y-6">
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 no-print">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h2 class="text-base font-bold text-slate-900">ระบบสร้างและพิมพ์ป้าย QR Code ติดหน้าชั้นยา (ขยายขนาด QR สแกนติดง่าย)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">ขยาย QR Code ใหญ่เต็มพื้นที่ 118×118 px เพื่อความคมชัดสูงสุด มือถือสแกนติดทันทีแม้พิมพ์ลงกระดาษ A4 ธรรมดา</p>
+            <h2 class="text-base font-bold text-slate-900">ระบบสร้างและพิมพ์ป้าย QR Code ติดหน้าชั้นยา (QR ฝั่งขวาขนาดใหญ่)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">จัดวาง QR Code ขนาดใหญ่ 105×105 px ชิดฝั่งขวา (1 อันต่อป้าย ไม่เบิ้ล) มือถือโฟกัสและสแกนติดทันที</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="label-zone-select" onchange="renderQrLabels()" class="text-xs font-bold border border-teal-300 rounded-lg px-3 py-2 bg-teal-50 text-teal-900">
@@ -711,8 +715,7 @@
         </div>
       </div>
 
-      <!-- ปรับ Grid เป็น 3 คอลัมน์ เพื่อให้แต่ละป้ายมีขนาดใหญ่พอรองรับ QR 118x118 px -->
-      <div id="print-area" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="print-area" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
     <!-- ===================================================================== -->
@@ -1951,7 +1954,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // QR CODE SHELF LABEL GENERATOR (V4.5 LARGE QR - NO REORDER TEXT)
+    // QR CODE SHELF LABEL GENERATOR (V4.6 RIGHT-ALIGNED SINGLE LARGE QR)
     // -----------------------------------------------------------------------
     function renderQrLabels() {
       const zone = document.getElementById('label-zone-select').value;
@@ -1968,22 +1971,24 @@
 
       container.innerHTML = list.map(d => {
         return `
-          <div class="qr-label-card bg-white rounded-xl p-3.5 border border-slate-300 shadow-sm flex flex-col justify-between">
-            <!-- ส่วนหัว: โซน + รหัส + ชื่อยา -->
-            <div class="border-b border-slate-200 pb-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded ${zone === 'IN' ? 'bg-teal-100 text-teal-800' : 'bg-indigo-100 text-indigo-800'}">
+          <div class="qr-label-card bg-white rounded-xl p-3 border border-slate-300 shadow-sm flex items-center justify-between gap-3">
+            <!-- ฝั่งซ้าย: รายละเอียดรายการยา -->
+            <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded ${zone === 'IN' ? 'bg-teal-100 text-teal-800' : 'bg-indigo-100 text-indigo-800'}">
                   ${zone === 'IN' ? 'คลังยาใน' : 'คลังยานอก'} • ${d.id}
                 </span>
-                <span class="text-[11px] text-slate-500 font-semibold">บรรจุ 1:${d.packSize}</span>
+                <h4 class="font-bold text-sm text-slate-900 mt-1.5 line-clamp-2 leading-snug">${d.name}</h4>
               </div>
-              <h4 class="font-bold text-sm text-slate-900 mt-1.5 line-clamp-2 leading-snug min-h-[2.4rem]">${d.name}</h4>
+              <div class="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600">
+                <span>บรรจุ: <strong>1:${d.packSize}</strong></span>
+                <span class="text-slate-400">(${d.unit})</span>
+              </div>
             </div>
 
-            <!-- ส่วนกลาง-ล่าง: พื้นที่ QR Code ขนาดใหญ่เต็มพื้นที่ (118x118 px) -->
-            <div class="pt-3 pb-1 flex flex-col items-center justify-center">
-              <div id="qr-canvas-${zone}-${d.id}" class="qr-box bg-white p-2 border border-slate-200 rounded-lg"></div>
-              <span class="text-[10px] text-slate-400 mt-1.5 font-mono">สแกนนับคลัง • ${d.id} (${d.unit})</span>
+            <!-- ฝั่งขวา: QR Code ขนาดใหญ่ 105x105 px (1 อันเดียวไม่เบิ้ล) -->
+            <div class="shrink-0 flex flex-col items-center justify-center">
+              <div id="qr-canvas-${zone}-${d.id}" class="qr-box bg-white p-1.5 border border-slate-200 rounded-lg"></div>
             </div>
           </div>
         `;
@@ -1996,8 +2001,8 @@
             el.innerHTML = '';
             new QRCode(el, {
               text: `${baseUrl}?scan=${d.id}&zone=${zone}`,
-              width: 118,
-              height: 118,
+              width: 105,
+              height: 105,
               colorDark: "#000000",
               colorLight: "#ffffff",
               correctLevel: QRCode.CorrectLevel.L
