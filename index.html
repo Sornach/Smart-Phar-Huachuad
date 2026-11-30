@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>สอนนับยา (Sorn-Nub-Ya) V4.2 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
+  <title>สอนนับยา (Sorn-Nub-Ya) V4.3 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -142,7 +142,7 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-bold tracking-tight">สอนนับยา (Sorn-Nub-Ya)</h1>
-              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.2 Sticky Header</span>
+              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.3 Exact Column Anchor</span>
             </div>
             <p class="text-xs text-teal-100/90 mt-0.5">ระบบบริหารคลังยาและตรวจนับเวชภัณฑ์ด้วย QR Code | รพ.สต.บ้านหัวชวด (01987)</p>
           </div>
@@ -377,7 +377,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: JHCIS DATA IMPORT (SMART ROW-SCAN FOR MERGED CELLS) -->
+    <!-- TAB 2: JHCIS DATA IMPORT (EXACT COLUMN ANCHOR FOR IN/OUT WAREHOUSE) -->
     <!-- ===================================================================== -->
     <section id="view-import" class="hidden space-y-6">
       <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
@@ -385,9 +385,9 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-lg font-bold text-slate-900">นำเข้าไฟล์ รบ 301 จาก JHCIS (รองรับไฟล์ Excel เต็มฉบับ 10 คอลัมน์)</h2>
-              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full">Smart Row-Scan</span>
+              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full">V4.3 Exact Column Anchor</span>
             </div>
-            <p class="text-xs text-slate-500 mt-1">Export ไฟล์ Excel (.xls / .xlsx) จาก JHCIS แล้วกดอัปโหลดได้ทันที หรือ Copy ตารางมาวาง ระบบจัดการเซลล์ผสาน (Merge Cells) และแยกขนาดยาให้อัตโนมัติ</p>
+            <p class="text-xs text-slate-500 mt-1">อ่านตำแหน่งคอลัมน์ "รวม" และ "จ่าย" จากตาราง รบ 301 ของทั้งคลังยาใน (จำนวนกล่อง) และคลังยานอก (หน่วยย่อย) อย่างแม่นยำ</p>
           </div>
         </div>
 
@@ -398,7 +398,7 @@
             <div>
               <span class="text-xs font-bold bg-teal-600 text-white px-2 py-0.5 rounded">โหมด 1: สิ้นเดือน (แนะนำ)</span>
               <h4 class="font-bold text-sm text-slate-900 mt-1.5">อัปเดต รบ 301 รายเดือน (คลังนอก / คลังใน)</h4>
-              <p class="text-xs text-slate-600 mt-1">อ่านช่อง <strong>"จ่าย"</strong> และ <strong>"รวม"</strong> พร้อมแยกขนาดบรรจุเช่น <code class="bg-slate-100 px-1 rounded">240x100</code> ของคลังยาในให้อัตโนมัติ</p>
+              <p class="text-xs text-slate-600 mt-1">อ่านช่อง <strong>"จ่าย"</strong> และ <strong>"รวม"</strong> โดยยึดคอลัมน์คงเหลือสุทธิก่อนมูลค่าเงิน ไม่สับสนกับช่องรับ/จ่าย</p>
             </div>
           </label>
 
@@ -426,11 +426,11 @@
           <span class="text-xs font-bold text-slate-700">ระบุโซนคลังของไฟล์ รบ 301 ที่นำเข้า:</span>
           <label class="flex items-center gap-1.5 text-xs cursor-pointer">
             <input type="radio" name="import-zone" value="OUT" checked class="accent-teal-600">
-            <span><strong>คลังยานอก (ห้องจ่ายยา)</strong> — อัปเดตยอดจ่ายให้คนไข้ + คงเหลือห้องยา</span>
+            <span><strong>คลังยานอก (ห้องจ่ายยา)</strong> — อัปเดตยอดจ่ายให้คนไข้ + คงเหลือห้องยา (หน่วยย่อย)</span>
           </label>
           <label class="flex items-center gap-1.5 text-xs cursor-pointer">
             <input type="radio" name="import-zone" value="IN" class="accent-teal-600">
-            <span><strong>คลังยาใน (คลังสำรอง)</strong> — อัปเดตจำนวนกล่องคงเหลือ + ขนาดบรรจุ (เช่น <code>37x30</code>)</span>
+            <span><strong>คลังยาใน (คลังสำรอง)</strong> — อัปเดตจำนวนกล่อง/ขวดคงเหลือสุทธิ</span>
           </label>
         </div>
 
@@ -1135,11 +1135,26 @@
     }
 
     // -----------------------------------------------------------------------
-    // SMART JHCIS ROW-SCAN PARSER (MERGED CELLS & DOSE MATCHING)
+    // V4.3 EXACT COLUMN ANCHOR PARSER (FIXED IN-WAREHOUSE STOCK READING)
     // -----------------------------------------------------------------------
     function processRawRows(rows) {
       pendingImportItems = [];
-      let detectedMode = 'Smart Row-Scan (รองรับเซลล์ผสาน JHCIS)';
+      let detectedMode = 'V4.3 Exact Column Anchor (ยึดคอลัมน์รวมคงเหลือสุทธิ)';
+
+      // หาแถวหัวตาราง เพื่อดูตำแหน่งคอลัมน์ "จ่าย" และ "รวม" จริงในไฟล์ Excel (ถ้ามี)
+      let headerDispCol = -1;
+      let headerRemCol = -1;
+
+      for (let r = 0; r < Math.min(rows.length, 15); r++) {
+        const row = rows[r];
+        if (!row) continue;
+        for (let c = 0; c < row.length; c++) {
+          const cell = String(row[c] ?? '').trim();
+          if (cell === 'จ่าย') headerDispCol = c;
+          if (cell === 'รวม') headerRemCol = c;
+        }
+        if (headerRemCol !== -1) break;
+      }
 
       for (let i = 0; i < rows.length; i++) {
         const cols = rows[i];
@@ -1160,6 +1175,7 @@
             !txt.includes('สถานบริการ') &&
             !txt.includes('วันที่ตัดยอด') &&
             !txt.includes('บัญชีรับ') &&
+            !txt.includes('รายงานการใช้ยา') &&
             !txt.startsWith('(')
           ) {
             rawName = txt;
@@ -1173,29 +1189,34 @@
         const matched = findBestDrugMatch(rawName);
         if (!matched) continue;
 
-        const valueCells = nonEmpty.slice(namePos + 1).filter(v => /^[\d,]+(\.\d+)?([xX]\d+)?$/.test(v));
-        if (valueCells.length === 0) continue;
-
         let dispQty = 0;
         let remParsed = { qty: 0, pack: null };
 
-        if (valueCells.length >= 8) {
-          dispQty = parsePackFormat(valueCells[4]).qty;
-          remParsed = parsePackFormat(valueCells[6]);
-        } else if (valueCells.length >= 6) {
-          remParsed = parsePackFormat(valueCells[valueCells.length - 2]);
-          dispQty = parsePackFormat(valueCells[valueCells.length - 4] || 0).qty;
-        } else if (valueCells.length === 2) {
-          dispQty = parsePackFormat(valueCells[0]).qty;
-          remParsed = parsePackFormat(valueCells[1]);
-        } else {
-          const packCell = valueCells.find(v => /[xX]/.test(v));
-          if (packCell) {
-            remParsed = parsePackFormat(packCell);
-          } else {
-            remParsed = parsePackFormat(valueCells[valueCells.length - 1]);
+        // วิธีที่ 1: หากตรวจพบตำแหน่งคอลัมน์ "รวม" จากหัวตาราง Excel โดยตรง ให้ดึงจากคอลัมน์นั้นเลย
+        if (headerRemCol !== -1 && cols[headerRemCol] !== undefined && String(cols[headerRemCol]).trim() !== '') {
+          remParsed = parsePackFormat(cols[headerRemCol]);
+          if (headerDispCol !== -1 && cols[headerDispCol] !== undefined) {
+            dispQty = parsePackFormat(cols[headerDispCol]).qty;
           }
-          dispQty = parsePackFormat(valueCells[0]).qty;
+        } else {
+          // วิธีที่ 2: กรณี Copy วาง หรือคอลัมน์เยื้องกัน ให้ใช้ตำแหน่งมูลค่ารวม (.00 ตัวสุดท้ายของแถว) เป็นหลักอ้างอิง
+          const valueCells = nonEmpty.slice(namePos + 1).filter(v => /^[\d,]+(\.\d+)?([xX][\d,]+)?$/.test(v));
+          if (valueCells.length === 0) continue;
+
+          if (valueCells.length === 2) {
+            // ตารางย่อ 3 คอลัมน์: [จ่าย, รวม]
+            dispQty = parsePackFormat(valueCells[0]).qty;
+            remParsed = parsePackFormat(valueCells[1]);
+          } else if (valueCells.length >= 4) {
+            // ในรายงาน รบ 301 ฉบับเต็ม: ช่องรองสุดท้ายคือ "รวมคงเหลือ" และช่องสุดท้ายคือ "มูลค่ารวม (.00)"
+            remParsed = parsePackFormat(valueCells[valueCells.length - 2]);
+            // ช่องจ่ายคือตัวเลขที่อยู่ก่อน "มูลค่าจ่าย" และ "รวมคงเหลือ" (index -4)
+            if (valueCells.length >= 6) {
+              dispQty = parsePackFormat(valueCells[valueCells.length - 4]).qty;
+            }
+          } else {
+            remParsed = parsePackFormat(valueCells[0]);
+          }
         }
 
         const existing = pendingImportItems.find(x => x.drugId === matched.id);
@@ -1228,7 +1249,7 @@
           <td class="px-3 py-2 text-slate-600">${item.rawName}</td>
           <td class="px-3 py-2 font-bold text-teal-800">${item.drugName}</td>
           <td class="px-3 py-2 text-right">${item.dispQty.toLocaleString()}</td>
-          <td class="px-3 py-2 text-right font-bold">${item.remQty.toLocaleString()} ${item.detectedPack ? `(บรรจุ ${item.detectedPack})` : ''}</td>
+          <td class="px-3 py-2 text-right font-bold">${item.remQty.toLocaleString()}</td>
         </tr>
       `).join('');
 
@@ -1273,10 +1294,6 @@
       pendingImportItems.forEach(item => {
         const drug = drugsData.find(d => d.id === item.drugId);
         if (!drug) return;
-
-        if (item.detectedPack && item.detectedPack > 1) {
-          drug.packSize = item.detectedPack;
-        }
 
         if (mode === 'annual') {
           drug.fy69Disp = item.dispQty;
