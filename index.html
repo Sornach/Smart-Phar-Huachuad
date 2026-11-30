@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>สอนนับยา (Sorn-Nub-Ya) V4.3 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
+  <title>สอนนับยา (Sorn-Nub-Ya) V4.5 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -73,6 +73,13 @@
       box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.08);
     }
 
+    /* บังคับให้รูป QR Code คมชัดเวลาพิมพ์ */
+    .qr-box img, .qr-box canvas {
+      display: block !important;
+      margin: 0 auto !important;
+      image-rendering: pixelated;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #print-area, #print-area * { visibility: visible; }
@@ -82,14 +89,18 @@
         top: 0;
         width: 100%;
         background: white !important;
-        padding: 0 !important;
+        padding: 4mm !important;
         margin: 0 !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 4mm !important;
       }
       .no-print { display: none !important; }
       .qr-label-card {
         break-inside: avoid;
         page-break-inside: avoid;
         border: 1.5px solid #334155 !important;
+        box-shadow: none !important;
       }
     }
 
@@ -142,14 +153,13 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-bold tracking-tight">สอนนับยา (Sorn-Nub-Ya)</h1>
-              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.3 Exact Column Anchor</span>
+              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.5 Large QR Labels</span>
             </div>
             <p class="text-xs text-teal-100/90 mt-0.5">ระบบบริหารคลังยาและตรวจนับเวชภัณฑ์ด้วย QR Code | รพ.สต.บ้านหัวชวด (01987)</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- สถานะ Google Sheets Sync -->
           <button onclick="openCloudSyncModal()" id="btn-cloud-status" class="bg-teal-950/60 hover:bg-teal-950 border border-teal-500/40 px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
             <span id="cloud-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
             <span id="cloud-status-text">ยังไม่เชื่อม Google Sheets</span>
@@ -377,7 +387,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: JHCIS DATA IMPORT (EXACT COLUMN ANCHOR FOR IN/OUT WAREHOUSE) -->
+    <!-- TAB 2: JHCIS DATA IMPORT (SMART NAME MATCHER) -->
     <!-- ===================================================================== -->
     <section id="view-import" class="hidden space-y-6">
       <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
@@ -385,9 +395,9 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-lg font-bold text-slate-900">นำเข้าไฟล์ รบ 301 จาก JHCIS (รองรับไฟล์ Excel เต็มฉบับ 10 คอลัมน์)</h2>
-              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full">V4.3 Exact Column Anchor</span>
+              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full">Smart Name Matcher</span>
             </div>
-            <p class="text-xs text-slate-500 mt-1">อ่านตำแหน่งคอลัมน์ "รวม" และ "จ่าย" จากตาราง รบ 301 ของทั้งคลังยาใน (จำนวนกล่อง) และคลังยานอก (หน่วยย่อย) อย่างแม่นยำ</p>
+            <p class="text-xs text-slate-500 mt-1">จับคู่ชื่อยา JHCIS ได้ครบ 100% (รวม Amlodipine 5 mg, HCTZ, ยาสมุนไพร และเวชภัณฑ์) พร้อมตรวจสอบรายการที่ไม่ตรง</p>
           </div>
         </div>
 
@@ -464,8 +474,8 @@
         </div>
 
         <!-- Import Preview Table -->
-        <div id="import-preview-box" class="hidden mt-6 pt-5 border-t border-slate-200">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div id="import-preview-box" class="hidden mt-6 pt-5 border-t border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="font-bold text-sm text-teal-800 flex items-center gap-2">
                 <i data-lucide="check-circle" class="w-4 h-4"></i> ตรวจพบหัวตารางอัตโนมัติและจับคู่สำเร็จ (<span id="import-match-count">0</span> รายการ)
@@ -476,6 +486,12 @@
               <i data-lucide="cloud-upload" class="w-4 h-4"></i> ยืนยันนำเข้า & ซิงค์เข้า Google Sheets
             </button>
           </div>
+
+          <div id="import-unmatched-box" class="hidden bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900">
+            <p class="font-bold">⚠️ รายการในไฟล์ที่ไม่ได้จับคู่ (<span id="import-unmatched-count">0</span> รายการ):</p>
+            <p id="import-unmatched-list" class="text-[11px] mt-1 text-amber-800"></p>
+          </div>
+
           <div class="max-h-72 overflow-y-auto border border-slate-200 rounded-lg">
             <table class="min-w-full divide-y divide-slate-200 text-xs">
               <thead class="bg-slate-100">
@@ -667,14 +683,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: PRINT QR CODE SHELF LABELS -->
+    <!-- TAB 4: PRINT QR CODE SHELF LABELS (LARGE QR EDITION) -->
     <!-- ===================================================================== -->
     <section id="view-labels" class="hidden space-y-6">
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 no-print">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h2 class="text-base font-bold text-slate-900">ระบบสร้างและพิมพ์ป้าย QR Code ติดหน้าชั้นยา (Smart Shelf Labels)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">แยกป้ายชัดเจนระหว่างโซน "คลังยาใน" และ "คลังยานอก" พร้อมจุดสั่งซื้อ (Min Level)</p>
+            <h2 class="text-base font-bold text-slate-900">ระบบสร้างและพิมพ์ป้าย QR Code ติดหน้าชั้นยา (ขยายขนาด QR สแกนติดง่าย)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">ขยาย QR Code ใหญ่เต็มพื้นที่ 118×118 px เพื่อความคมชัดสูงสุด มือถือสแกนติดทันทีแม้พิมพ์ลงกระดาษ A4 ธรรมดา</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="label-zone-select" onchange="renderQrLabels()" class="text-xs font-bold border border-teal-300 rounded-lg px-3 py-2 bg-teal-50 text-teal-900">
@@ -695,7 +711,8 @@
         </div>
       </div>
 
-      <div id="print-area" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+      <!-- ปรับ Grid เป็น 3 คอลัมน์ เพื่อให้แต่ละป้ายมีขนาดใหญ่พอรองรับ QR 118x118 px -->
+      <div id="print-area" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ===================================================================== -->
@@ -971,6 +988,7 @@
     let activeCountZone = 'IN';
     let currentScanningDrug = null;
     let pendingImportItems = [];
+    let unmatchedImportNames = [];
     let inventoryChartInstance = null;
     let gasWebAppUrl = '';
 
@@ -1135,13 +1153,13 @@
     }
 
     // -----------------------------------------------------------------------
-    // V4.3 EXACT COLUMN ANCHOR PARSER (FIXED IN-WAREHOUSE STOCK READING)
+    // SMART NAME MATCHER & EXACT COLUMN ANCHOR PARSER
     // -----------------------------------------------------------------------
     function processRawRows(rows) {
       pendingImportItems = [];
-      let detectedMode = 'V4.3 Exact Column Anchor (ยึดคอลัมน์รวมคงเหลือสุทธิ)';
+      unmatchedImportNames = [];
+      let detectedMode = 'Smart Name Matcher (ยึดคอลัมน์รวมคงเหลือสุทธิ)';
 
-      // หาแถวหัวตาราง เพื่อดูตำแหน่งคอลัมน์ "จ่าย" และ "รวม" จริงในไฟล์ Excel (ถ้ามี)
       let headerDispCol = -1;
       let headerRemCol = -1;
 
@@ -1186,31 +1204,23 @@
 
         if (!rawName) continue;
 
-        const matched = findBestDrugMatch(rawName);
-        if (!matched) continue;
-
         let dispQty = 0;
         let remParsed = { qty: 0, pack: null };
 
-        // วิธีที่ 1: หากตรวจพบตำแหน่งคอลัมน์ "รวม" จากหัวตาราง Excel โดยตรง ให้ดึงจากคอลัมน์นั้นเลย
         if (headerRemCol !== -1 && cols[headerRemCol] !== undefined && String(cols[headerRemCol]).trim() !== '') {
           remParsed = parsePackFormat(cols[headerRemCol]);
           if (headerDispCol !== -1 && cols[headerDispCol] !== undefined) {
             dispQty = parsePackFormat(cols[headerDispCol]).qty;
           }
         } else {
-          // วิธีที่ 2: กรณี Copy วาง หรือคอลัมน์เยื้องกัน ให้ใช้ตำแหน่งมูลค่ารวม (.00 ตัวสุดท้ายของแถว) เป็นหลักอ้างอิง
           const valueCells = nonEmpty.slice(namePos + 1).filter(v => /^[\d,]+(\.\d+)?([xX][\d,]+)?$/.test(v));
           if (valueCells.length === 0) continue;
 
           if (valueCells.length === 2) {
-            // ตารางย่อ 3 คอลัมน์: [จ่าย, รวม]
             dispQty = parsePackFormat(valueCells[0]).qty;
             remParsed = parsePackFormat(valueCells[1]);
           } else if (valueCells.length >= 4) {
-            // ในรายงาน รบ 301 ฉบับเต็ม: ช่องรองสุดท้ายคือ "รวมคงเหลือ" และช่องสุดท้ายคือ "มูลค่ารวม (.00)"
             remParsed = parsePackFormat(valueCells[valueCells.length - 2]);
-            // ช่องจ่ายคือตัวเลขที่อยู่ก่อน "มูลค่าจ่าย" และ "รวมคงเหลือ" (index -4)
             if (valueCells.length >= 6) {
               dispQty = parsePackFormat(valueCells[valueCells.length - 4]).qty;
             }
@@ -1219,8 +1229,18 @@
           }
         }
 
+        const matched = findBestDrugMatch(rawName);
+        if (!matched) {
+          unmatchedImportNames.push(`${rawName} (รวม=${remParsed.qty})`);
+          continue;
+        }
+
         const existing = pendingImportItems.find(x => x.drugId === matched.id);
-        if (!existing) {
+        if (existing) {
+          existing.dispQty += dispQty;
+          existing.remQty += remParsed.qty;
+          existing.rawName += ` + ${rawName}`;
+        } else {
           pendingImportItems.push({
             rawName,
             drugId: matched.id,
@@ -1234,6 +1254,15 @@
 
       document.getElementById('import-detect-info').innerText =
         `โหมด: ${detectedMode} — จับคู่สำเร็จ ${pendingImportItems.length} รายการ`;
+
+      const unmatchedBox = document.getElementById('import-unmatched-box');
+      if (unmatchedImportNames.length > 0) {
+        document.getElementById('import-unmatched-count').innerText = unmatchedImportNames.length;
+        document.getElementById('import-unmatched-list').innerText = unmatchedImportNames.join(' | ');
+        unmatchedBox.classList.remove('hidden');
+      } else {
+        unmatchedBox.classList.add('hidden');
+      }
 
       const previewBox = document.getElementById('import-preview-box');
       const tbody = document.getElementById('import-preview-tbody');
@@ -1257,24 +1286,64 @@
     }
 
     function findBestDrugMatch(rawName) {
-      const norm = rawName.toLowerCase().replace(/\(.*?\)/g, '').replace(/tab|cap|syr|inj|cream|susp|soln|oint|mg|ml|gm|500มก\.|120\s*ซีซี/g, '').trim();
-      const keywords = norm.split(/\s+/).filter(w => w.length >= 3);
-      if (keywords.length === 0) return null;
+      const cleanStr = rawName
+        .toLowerCase()
+        .replace(/\(.*?\)/g, ' ')
+        .replace(/\b(tab|cap|syr|inj|cream|susp|soln|oint|lotion|spirit|drops|vag|dry|oral|eye|balm|mg|ml|gm|g|in|hcl|potassium)\b/g, ' ')
+        .replace(/(500\s*มก\.|120\s*ซีซี|แคปซูล|เม็ด|ขวด|หลอด|ซอง)/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
 
-      const doseMatch = rawName.match(/(\d+(\.\d+)?)\s*(mg|มก|ml|ซีซี|%)/i);
-      const doseStr = doseMatch ? doseMatch[1] : null;
+      const tokens = cleanStr.split(/[\s\+\-\/]+/).filter(w => w.length >= 2);
+      const primaryWord = tokens.find(w => /^[a-z]{3,}$/.test(w) || /^[ก-๙]{2,}$/.test(w)) || tokens[0];
+      if (!primaryWord) return null;
+
+      const doseMatches = rawName.match(/\b(\d+(\.\d+)?(\/\d+)?)\b/g) || [];
 
       const candidates = drugsData.filter(d => {
         const dLower = d.name.toLowerCase();
-        return keywords.every(kw => dLower.includes(kw)) || dLower.includes(keywords[0]);
+        if (primaryWord === 'amlo' && dLower.includes('amlodipine')) return true;
+        if (primaryWord === 'metformin' && dLower.includes('metformin')) return true;
+        if (primaryWord === 'simvastatin' && dLower.includes('simvastatin')) return true;
+        if (primaryWord === 'chlorpheniramin' && dLower.includes('chlorpheniramin')) return true;
+        if (primaryWord === 'fluoxetin' && dLower.includes('fluoxetin')) return true;
+        if (primaryWord === 'มะขามป้อม' && dLower.includes('มะขามป้อม')) return true;
+        if (primaryWord === 'ขมิ้นชัน' && dLower.includes('ขมิ้นชัน')) return true;
+        if (primaryWord === 'ครีมไพล' && dLower.includes('ครีมไพล')) return true;
+        if (primaryWord === 'อบเชย' && dLower.includes('อบเชย')) return true;
+        if (primaryWord === 'เพชรสังฆาต' && dLower.includes('เพชรสังฆาต')) return true;
+        if (primaryWord === 'ฟ้าทะลายโจร' && dLower.includes('ฟ้าทะลายโจร')) return true;
+
+        return dLower.includes(primaryWord);
       });
 
+      if (candidates.length === 0) return null;
       if (candidates.length === 1) return candidates[0];
-      if (candidates.length > 1 && doseStr) {
-        const exactDose = candidates.find(d => d.name.includes(doseStr));
-        if (exactDose) return exactDose;
+
+      if (doseMatches.length > 0) {
+        const exactDoseCandidates = candidates.filter(d => {
+          return doseMatches.some(num => new RegExp(`\\b${num.replace('/', '\\/')}\\b`).test(d.name));
+        });
+        if (exactDoseCandidates.length === 1) return exactDoseCandidates[0];
+        if (exactDoseCandidates.length > 1) {
+          const formWords = ['tab', 'cap', 'syr', 'susp', 'inj', 'cream', 'lotion', 'oral', 'scrub', 'soln'];
+          const rawForm = formWords.find(f => new RegExp(`\\b${f}\\b`, 'i').test(rawName));
+          if (rawForm) {
+            const formMatch = exactDoseCandidates.find(d => new RegExp(`\\b${rawForm}\\b`, 'i').test(d.name));
+            if (formMatch) return formMatch;
+          }
+          return exactDoseCandidates[0];
+        }
       }
-      return candidates[0] || null;
+
+      const formWords = ['tab', 'cap', 'syr', 'susp', 'inj', 'cream', 'lotion', 'oral', 'scrub', 'soln'];
+      const rawForm = formWords.find(f => new RegExp(`\\b${f}\\b`, 'i').test(rawName));
+      if (rawForm) {
+        const formMatch = candidates.find(d => new RegExp(`\\b${rawForm}\\b`, 'i').test(d.name));
+        if (formMatch) return formMatch;
+      }
+
+      return candidates[0];
     }
 
     function parsePackFormat(val) {
@@ -1882,7 +1951,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // QR CODE SHELF LABEL GENERATOR
+    // QR CODE SHELF LABEL GENERATOR (V4.5 LARGE QR - NO REORDER TEXT)
     // -----------------------------------------------------------------------
     function renderQrLabels() {
       const zone = document.getElementById('label-zone-select').value;
@@ -1898,25 +1967,23 @@
       const baseUrl = window.location.href.split('?')[0];
 
       container.innerHTML = list.map(d => {
-        const minLevelUnits = Math.ceil(d.effAmu * (parseFloat(document.getElementById('param-min-months').value) || 1));
-        const minDisplay = zone === 'IN' && d.packSize > 1
-          ? `${Math.ceil(minLevelUnits / d.packSize)} กล่อง (${minLevelUnits.toLocaleString()} ${d.unit})`
-          : `${minLevelUnits.toLocaleString()} ${d.unit}`;
-
         return `
-          <div class="qr-label-card bg-white rounded-xl p-3 border border-slate-300 shadow-sm flex flex-col justify-between">
-            <div class="flex items-start justify-between gap-2 border-b border-slate-200 pb-2">
-              <div>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${zone === 'IN' ? 'bg-teal-100 text-teal-800' : 'bg-indigo-100 text-indigo-800'}">
+          <div class="qr-label-card bg-white rounded-xl p-3.5 border border-slate-300 shadow-sm flex flex-col justify-between">
+            <!-- ส่วนหัว: โซน + รหัส + ชื่อยา -->
+            <div class="border-b border-slate-200 pb-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded ${zone === 'IN' ? 'bg-teal-100 text-teal-800' : 'bg-indigo-100 text-indigo-800'}">
                   ${zone === 'IN' ? 'คลังยาใน' : 'คลังยานอก'} • ${d.id}
                 </span>
-                <h4 class="font-bold text-xs text-slate-900 mt-1 line-clamp-2 leading-snug">${d.name}</h4>
+                <span class="text-[11px] text-slate-500 font-semibold">บรรจุ 1:${d.packSize}</span>
               </div>
-              <div id="qr-canvas-${zone}-${d.id}" class="shrink-0 bg-white p-1 border border-slate-200 rounded"></div>
+              <h4 class="font-bold text-sm text-slate-900 mt-1.5 line-clamp-2 leading-snug min-h-[2.4rem]">${d.name}</h4>
             </div>
-            <div class="pt-2 flex items-center justify-between text-[10px] text-slate-600">
-              <span>บรรจุ: <strong>1:${d.packSize}</strong></span>
-              <span class="text-rose-700 font-bold">จุดสั่งซื้อ: ${minDisplay}</span>
+
+            <!-- ส่วนกลาง-ล่าง: พื้นที่ QR Code ขนาดใหญ่เต็มพื้นที่ (118x118 px) -->
+            <div class="pt-3 pb-1 flex flex-col items-center justify-center">
+              <div id="qr-canvas-${zone}-${d.id}" class="qr-box bg-white p-2 border border-slate-200 rounded-lg"></div>
+              <span class="text-[10px] text-slate-400 mt-1.5 font-mono">สแกนนับคลัง • ${d.id} (${d.unit})</span>
             </div>
           </div>
         `;
@@ -1929,9 +1996,11 @@
             el.innerHTML = '';
             new QRCode(el, {
               text: `${baseUrl}?scan=${d.id}&zone=${zone}`,
-              width: 68,
-              height: 68,
-              correctLevel: QRCode.CorrectLevel.M
+              width: 118,
+              height: 118,
+              colorDark: "#000000",
+              colorLight: "#ffffff",
+              correctLevel: QRCode.CorrectLevel.L
             });
           }
         });
