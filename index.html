@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>สอนนับยา (Sorn-Nub-Ya) V4.1 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
+  <title>สอนนับยา (Sorn-Nub-Ya) V4.2 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -59,6 +59,19 @@
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Sticky Table Header สำหรับตารางวิเคราะห์คลังหน้าแรก */
+    .sticky-table-container {
+      max-height: 72vh;
+      overflow: auto;
+      position: relative;
+    }
+    .sticky-table-container thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.08);
+    }
 
     @media print {
       body * { visibility: hidden; }
@@ -129,7 +142,7 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-bold tracking-tight">สอนนับยา (Sorn-Nub-Ya)</h1>
-              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.1 Smart JHCIS Merge Fix</span>
+              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.2 Sticky Header</span>
             </div>
             <p class="text-xs text-teal-100/90 mt-0.5">ระบบบริหารคลังยาและตรวจนับเวชภัณฑ์ด้วย QR Code | รพ.สต.บ้านหัวชวด (01987)</p>
           </div>
@@ -282,7 +295,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <h2 class="text-base font-bold text-slate-900">ตารางวิเคราะห์อัตราใช้จริง (FY69 True AMU) & คำนวณยอดเบิก 2 คลัง</h2>
-            <p class="text-xs text-slate-500 mt-0.5">คำนวณยอดเบิกจาก "สต็อกรวมทั้ง รพ.สต. (คลังนอก + คลังยาใน)" พร้อมปัดเศษขึ้นเป็นจำนวนกล่องตามขนาดบรรจุจริง</p>
+            <p class="text-xs text-slate-500 mt-0.5">หัวตารางลอยตรึงด้านบนตลอดเวลา เลื่อนดูรายการยาได้ทันทีโดยไม่ต้องเลื่อนขึ้นลง</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
@@ -339,22 +352,22 @@
           </button>
         </div>
 
-        <!-- Main Inventory Table -->
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <!-- Main Inventory Table (Sticky Header Enabled) -->
+        <div class="sticky-table-container border border-slate-200 rounded-xl shadow-inner">
           <table class="min-w-full divide-y divide-slate-200 text-xs">
-            <thead class="bg-slate-100 text-slate-700 font-heading">
+            <thead class="text-slate-700 font-heading">
               <tr>
-                <th class="px-3 py-3 text-left font-semibold">ชื่อยา / เวชภัณฑ์</th>
-                <th class="px-2 py-3 text-center font-semibold">บรรจุ<br><span class="text-[10px] font-normal text-slate-500">(ต่อกล่อง)</span></th>
-                <th class="px-2 py-3 text-right font-semibold bg-amber-50/70">จ่ายทั้งปี 69<br><span class="text-[10px] font-normal text-slate-500">(รวมรหัสซ้ำ)</span></th>
-                <th class="px-2 py-3 text-right font-semibold bg-teal-50/70">ใช้เฉลี่ย/ด.<br><span class="text-[10px] font-normal text-teal-700">(True AMU)</span></th>
-                <th class="px-2 py-3 text-right font-semibold">คลังนอก<br><span class="text-[10px] font-normal text-slate-500">(หน่วยย่อย)</span></th>
-                <th class="px-2 py-3 text-right font-semibold">คลังยาใน<br><span class="text-[10px] font-normal text-slate-500">(กล่อง / ย่อย)</span></th>
-                <th class="px-2 py-3 text-right font-semibold bg-slate-200/60">รวมคงคลัง<br><span class="text-[10px] font-normal text-slate-600">(หน่วยย่อย)</span></th>
-                <th class="px-2 py-3 text-center font-semibold">MOS<br><span class="text-[10px] font-normal text-slate-500">(เดือน)</span></th>
-                <th class="px-2 py-3 text-center font-semibold">สถานะ</th>
-                <th class="px-3 py-3 text-right font-semibold bg-emerald-50 text-emerald-900">แนะนำเบิก<br><span class="text-[10px] font-normal text-emerald-700">(หน่วยย่อย)</span></th>
-                <th class="px-3 py-3 text-right font-semibold bg-emerald-100/80 text-emerald-950">เบิกจริง<br><span class="text-[10px] font-normal text-emerald-800">(จำนวนกล่อง)</span></th>
+                <th class="px-3 py-3 text-left font-semibold bg-slate-100 border-b border-slate-300">ชื่อยา / เวชภัณฑ์</th>
+                <th class="px-2 py-3 text-center font-semibold bg-slate-100 border-b border-slate-300">บรรจุ<br><span class="text-[10px] font-normal text-slate-500">(ต่อกล่อง)</span></th>
+                <th class="px-2 py-3 text-right font-semibold bg-amber-100/95 border-b border-slate-300">จ่ายทั้งปี 69<br><span class="text-[10px] font-normal text-slate-600">(รวมรหัสซ้ำ)</span></th>
+                <th class="px-2 py-3 text-right font-semibold bg-teal-100/95 border-b border-slate-300">ใช้เฉลี่ย/ด.<br><span class="text-[10px] font-normal text-teal-800">(True AMU)</span></th>
+                <th class="px-2 py-3 text-right font-semibold bg-slate-100 border-b border-slate-300">คลังนอก<br><span class="text-[10px] font-normal text-slate-500">(หน่วยย่อย)</span></th>
+                <th class="px-2 py-3 text-right font-semibold bg-slate-100 border-b border-slate-300">คลังยาใน<br><span class="text-[10px] font-normal text-slate-500">(กล่อง / ย่อย)</span></th>
+                <th class="px-2 py-3 text-right font-semibold bg-slate-200 border-b border-slate-300">รวมคงคลัง<br><span class="text-[10px] font-normal text-slate-600">(หน่วยย่อย)</span></th>
+                <th class="px-2 py-3 text-center font-semibold bg-slate-100 border-b border-slate-300">MOS<br><span class="text-[10px] font-normal text-slate-500">(เดือน)</span></th>
+                <th class="px-2 py-3 text-center font-semibold bg-slate-100 border-b border-slate-300">สถานะ</th>
+                <th class="px-3 py-3 text-right font-semibold bg-emerald-100 text-emerald-900 border-b border-slate-300">แนะนำเบิก<br><span class="text-[10px] font-normal text-emerald-700">(หน่วยย่อย)</span></th>
+                <th class="px-3 py-3 text-right font-semibold bg-emerald-200 text-emerald-950 border-b border-slate-300">เบิกจริง<br><span class="text-[10px] font-normal text-emerald-800">(จำนวนกล่อง)</span></th>
               </tr>
             </thead>
             <tbody id="inventory-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -372,7 +385,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-lg font-bold text-slate-900">นำเข้าไฟล์ รบ 301 จาก JHCIS (รองรับไฟล์ Excel เต็มฉบับ 10 คอลัมน์)</h2>
-              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full">Smart Row-Scan V4.1</span>
+              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full">Smart Row-Scan</span>
             </div>
             <p class="text-xs text-slate-500 mt-1">Export ไฟล์ Excel (.xls / .xlsx) จาก JHCIS แล้วกดอัปโหลดได้ทันที หรือ Copy ตารางมาวาง ระบบจัดการเซลล์ผสาน (Merge Cells) และแยกขนาดยาให้อัตโนมัติ</p>
           </div>
@@ -1122,7 +1135,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // SMART JHCIS ROW-SCAN PARSER (V4.1 MERGED CELLS & DOSE MATCHING)
+    // SMART JHCIS ROW-SCAN PARSER (MERGED CELLS & DOSE MATCHING)
     // -----------------------------------------------------------------------
     function processRawRows(rows) {
       pendingImportItems = [];
@@ -1132,11 +1145,9 @@
         const cols = rows[i];
         if (!cols || cols.length < 2) continue;
 
-        // กรองเอาเฉพาะช่องที่ไม่ว่างในแถวนั้น
         const nonEmpty = cols.map(c => String(c ?? '').trim()).filter(c => c !== '');
         if (nonEmpty.length < 2) continue;
 
-        // หาช่องที่เป็นชื่อยา (มีตัวอักษรไทยหรืออังกฤษยาว >= 3 ตัว และไม่ใช่หัวตาราง/สรุปยอด)
         let rawName = '';
         let namePos = -1;
         for (let k = 0; k < Math.min(nonEmpty.length, 4); k++) {
@@ -1159,11 +1170,9 @@
 
         if (!rawName) continue;
 
-        // จับคู่ชื่อยากับฐานข้อมูลในระบบ
         const matched = findBestDrugMatch(rawName);
         if (!matched) continue;
 
-        // ดึงค่าตัวเลขหรือรูปแบบ 37x30 ที่อยู่ถัดจากชื่อยาในแถวนั้น
         const valueCells = nonEmpty.slice(namePos + 1).filter(v => /^[\d,]+(\.\d+)?([xX]\d+)?$/.test(v));
         if (valueCells.length === 0) continue;
 
@@ -1171,19 +1180,15 @@
         let remParsed = { qty: 0, pack: null };
 
         if (valueCells.length >= 8) {
-          // ตารางเต็ม 10 คอลัมน์ JHCIS: [0:ยกมา, 1:มูลค่า, 2:รับ, 3:มูลค่า, 4:จ่าย, 5:มูลค่าจ่าย, 6:รวม, 7:มูลค่า]
           dispQty = parsePackFormat(valueCells[4]).qty;
           remParsed = parsePackFormat(valueCells[6]);
         } else if (valueCells.length >= 6) {
-          // กรณีบางช่องเป็น 0 แล้วโดนตัด: ตัวรองสุดท้ายมักเป็น "รวม" และก่อนหน้านั้น 2 ช่องคือ "จ่าย"
           remParsed = parsePackFormat(valueCells[valueCells.length - 2]);
           dispQty = parsePackFormat(valueCells[valueCells.length - 4] || 0).qty;
         } else if (valueCells.length === 2) {
-          // ตารางย่อ 3 คอลัมน์: [0:จ่าย, 1:รวม]
           dispQty = parsePackFormat(valueCells[0]).qty;
           remParsed = parsePackFormat(valueCells[1]);
         } else {
-          // กรณีเหลือตัวเลขเดียวหรือ 3-5 ช่อง ให้ดึงช่องที่มี x (เช่น 37x30) หรือตัวเลขสุดท้ายที่เหมาะสม
           const packCell = valueCells.find(v => /[xX]/.test(v));
           if (packCell) {
             remParsed = parsePackFormat(packCell);
@@ -1235,7 +1240,6 @@
       const keywords = norm.split(/\s+/).filter(w => w.length >= 3);
       if (keywords.length === 0) return null;
 
-      // จับคู่แบบแยกขนาดยา (เช่น Enalapril 20 vs Enalapril 5, Amoxycillin 250 vs 500)
       const doseMatch = rawName.match(/(\d+(\.\d+)?)\s*(mg|มก|ml|ซีซี|%)/i);
       const doseStr = doseMatch ? doseMatch[1] : null;
 
