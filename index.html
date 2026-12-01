@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>สอนนับยา (Sorn-Nub-Ya) V4.6 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
+  <title>สอนนับยา (Sorn-Nub-Ya) V4.7 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -79,12 +79,21 @@
     }
     .qr-box img {
       display: block !important;
-      width: 105px !important;
-      height: 105px !important;
+      width: 96px !important;
+      height: 96px !important;
       image-rendering: pixelated;
     }
 
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        background: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body * { visibility: hidden; }
       #print-area, #print-area * { visibility: visible; }
       #print-area {
@@ -93,18 +102,23 @@
         top: 0;
         width: 100%;
         background: white !important;
-        padding: 4mm !important;
+        padding: 0 !important;
         margin: 0 !important;
         display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 3.5mm !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 4mm !important;
       }
       .no-print { display: none !important; }
       .qr-label-card {
         break-inside: avoid;
         page-break-inside: avoid;
-        border: 1.5px solid #334155 !important;
+        border: 1.5px solid #94a3b8 !important;
         box-shadow: none !important;
+        padding: 3.5mm !important;
+      }
+      .qr-box img {
+        width: 92px !important;
+        height: 92px !important;
       }
     }
 
@@ -157,7 +171,7 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-bold tracking-tight">สอนนับยา (Sorn-Nub-Ya)</h1>
-              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.6 Right-Aligned Large QR</span>
+              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.7 Print-Matched Labels</span>
             </div>
             <p class="text-xs text-teal-100/90 mt-0.5">ระบบบริหารคลังยาและตรวจนับเวชภัณฑ์ด้วย QR Code | รพ.สต.บ้านหัวชวด (01987)</p>
           </div>
@@ -687,14 +701,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: PRINT QR CODE SHELF LABELS (V4.6 RIGHT-ALIGNED LARGE QR) -->
+    <!-- TAB 4: PRINT QR CODE SHELF LABELS (V4.7 PRINT-MATCHED 2-COLUMN A4) -->
     <!-- ===================================================================== -->
     <section id="view-labels" class="hidden space-y-6">
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 no-print">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h2 class="text-base font-bold text-slate-900">ระบบสร้างและพิมพ์ป้าย QR Code ติดหน้าชั้นยา (QR ฝั่งขวาขนาดใหญ่)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">จัดวาง QR Code ขนาดใหญ่ 105×105 px ชิดฝั่งขวา (1 อันต่อป้าย ไม่เบิ้ล) มือถือโฟกัสและสแกนติดทันที</p>
+            <h2 class="text-base font-bold text-slate-900">ระบบสร้างและพิมพ์ป้าย QR Code ติดหน้าชั้นยา (สัดส่วนตรงกับหน้าพิมพ์ A4)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">จัดวาง 2 คอลัมน์บนกระดาษ A4 แนวตั้ง เพื่อเพิ่มพื้นที่ฝั่งซ้ายให้ชื่อยาแสดงเต็มบรรทัดสวยงามเหมือนบนหน้าจอ</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="label-zone-select" onchange="renderQrLabels()" class="text-xs font-bold border border-teal-300 rounded-lg px-3 py-2 bg-teal-50 text-teal-900">
@@ -1954,7 +1968,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // QR CODE SHELF LABEL GENERATOR (V4.6 RIGHT-ALIGNED SINGLE LARGE QR)
+    // QR CODE SHELF LABEL GENERATOR (V4.7 PRINT-MATCHED 2-COLUMN A4)
     // -----------------------------------------------------------------------
     function renderQrLabels() {
       const zone = document.getElementById('label-zone-select').value;
@@ -1986,7 +2000,7 @@
               </div>
             </div>
 
-            <!-- ฝั่งขวา: QR Code ขนาดใหญ่ 105x105 px (1 อันเดียวไม่เบิ้ล) -->
+            <!-- ฝั่งขวา: QR Code ขนาดใหญ่ 96x96 px (1 อันเดียวไม่เบิ้ล) -->
             <div class="shrink-0 flex flex-col items-center justify-center">
               <div id="qr-canvas-${zone}-${d.id}" class="qr-box bg-white p-1.5 border border-slate-200 rounded-lg"></div>
             </div>
@@ -2001,8 +2015,8 @@
             el.innerHTML = '';
             new QRCode(el, {
               text: `${baseUrl}?scan=${d.id}&zone=${zone}`,
-              width: 105,
-              height: 105,
+              width: 96,
+              height: 96,
               colorDark: "#000000",
               colorLight: "#ffffff",
               correctLevel: QRCode.CorrectLevel.L
