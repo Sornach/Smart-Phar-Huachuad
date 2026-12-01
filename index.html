@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>สอนนับยา (Sorn-Nub-Ya) V4.7 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
+  <title>สอนนับยา (Sorn-Nub-Ya) V4.8 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -171,7 +171,7 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-bold tracking-tight">สอนนับยา (Sorn-Nub-Ya)</h1>
-              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.7 Print-Matched Labels</span>
+              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.8 Clean Labels</span>
             </div>
             <p class="text-xs text-teal-100/90 mt-0.5">ระบบบริหารคลังยาและตรวจนับเวชภัณฑ์ด้วย QR Code | รพ.สต.บ้านหัวชวด (01987)</p>
           </div>
@@ -701,14 +701,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: PRINT QR CODE SHELF LABELS (V4.7 PRINT-MATCHED 2-COLUMN A4) -->
+    <!-- TAB 4: PRINT QR CODE SHELF LABELS (V4.8 CLEAN LABELS & 2-COL A4) -->
     <!-- ===================================================================== -->
     <section id="view-labels" class="hidden space-y-6">
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 no-print">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h2 class="text-base font-bold text-slate-900">ระบบสร้างและพิมพ์ป้าย QR Code ติดหน้าชั้นยา (สัดส่วนตรงกับหน้าพิมพ์ A4)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">จัดวาง 2 คอลัมน์บนกระดาษ A4 แนวตั้ง เพื่อเพิ่มพื้นที่ฝั่งซ้ายให้ชื่อยาแสดงเต็มบรรทัดสวยงามเหมือนบนหน้าจอ</p>
+            <p class="text-xs text-slate-500 mt-0.5">แสดงชื่อยาชัดเจนไม่มีคำว่ารวมรหัสซ้ำ จัดวาง 2 คอลัมน์บนกระดาษ A4 แนวตั้ง</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="label-zone-select" onchange="renderQrLabels()" class="text-xs font-bold border border-teal-300 rounded-lg px-3 py-2 bg-teal-50 text-teal-900">
@@ -876,15 +876,15 @@
     const DEFAULT_DRUGS = [
       // ยาสมุนไพร (22 รายการ)
       { id: "H01", name: "การ์ซิดีน", cat: "ยาสมุนไพร", unit: "ขวด", packSize: 1, fy69Disp: 5, trueAmu: 0.42, octDisp: 1, stockOut: 0, stockInBoxes: 0, price: 31.50 },
-      { id: "H02", name: "ขมิ้นชัน แคปซูล 500 มก. (รวมรหัสซ้ำ)", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 1130, trueAmu: 94.17, octDisp: 250, stockOut: 0, stockInBoxes: 0, price: 0.43 },
-      { id: "H03", name: "ครีมไพล (PlaiRenix / อภัยภูเบศร รวมรหัสซ้ำ)", cat: "ยาสมุนไพร", unit: "หลอด", packSize: 1, fy69Disp: 145, trueAmu: 12.08, octDisp: 19, stockOut: 12, stockInBoxes: 0, price: 33.00 },
+      { id: "H02", name: "ขมิ้นชัน แคปซูล 500 มก.", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 1130, trueAmu: 94.17, octDisp: 250, stockOut: 0, stockInBoxes: 0, price: 0.43 },
+      { id: "H03", name: "ครีมไพล (PlaiRenix / อภัยภูเบศร)", cat: "ยาสมุนไพร", unit: "หลอด", packSize: 1, fy69Disp: 145, trueAmu: 12.08, octDisp: 19, stockOut: 12, stockInBoxes: 0, price: 33.00 },
       { id: "H04", name: "คาลาไมด์พญายอ", cat: "ยาสมุนไพร", unit: "ขวด", packSize: 1, fy69Disp: 4, trueAmu: 0.33, octDisp: 0, stockOut: 3, stockInBoxes: 0, price: 28.00 },
       { id: "H05", name: "จันทน์ลีลา แคปซูล", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 152, trueAmu: 12.67, octDisp: 0, stockOut: 48, stockInBoxes: 2, price: 0.90 },
       { id: "H06", name: "พญายอ (ยาหม่อง)", cat: "ยาสมุนไพร", unit: "ขวด", packSize: 1, fy69Disp: 18, trueAmu: 1.50, octDisp: 2, stockOut: 0, stockInBoxes: 0, price: 21.00 },
       { id: "H07", name: "ยาขิง แคปซูล", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 408, trueAmu: 34.00, octDisp: 222, stockOut: 50, stockInBoxes: 0, price: 0.90 },
       { id: "H08", name: "ยาตรีผลา แคปซูล", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 500, trueAmu: 41.67, octDisp: 0, stockOut: 100, stockInBoxes: 2, price: 0.85 },
-      { id: "H09", name: "ยาธาตุอบเชย (KMP รวมรหัสซ้ำ)", cat: "ยาสมุนไพร", unit: "ขวด", packSize: 1, fy69Disp: 107, trueAmu: 8.92, octDisp: 5, stockOut: 7, stockInBoxes: 12, price: 16.00 },
-      { id: "H10", name: "ยาน้ำแก้ไอมะขามป้อม 120 ซีซี (รวมรหัสซ้ำ)", cat: "ยาสมุนไพร", unit: "ขวด", packSize: 1, fy69Disp: 209, trueAmu: 17.42, octDisp: 10, stockOut: 3, stockInBoxes: 34, price: 17.00 },
+      { id: "H09", name: "ยาธาตุอบเชย (KMP)", cat: "ยาสมุนไพร", unit: "ขวด", packSize: 1, fy69Disp: 107, trueAmu: 8.92, octDisp: 5, stockOut: 7, stockInBoxes: 12, price: 16.00 },
+      { id: "H10", name: "ยาน้ำแก้ไอมะขามป้อม 120 ซีซี", cat: "ยาสมุนไพร", unit: "ขวด", packSize: 1, fy69Disp: 209, trueAmu: 17.42, octDisp: 10, stockOut: 3, stockInBoxes: 34, price: 17.00 },
       { id: "H11", name: "ยาประสะมะแว้ง (ทีเอฟดี)", cat: "ยาสมุนไพร", unit: "ซอง", packSize: 20, fy69Disp: 40, trueAmu: 3.33, octDisp: 8, stockOut: 12, stockInBoxes: 1, price: 3.85 },
       { id: "H12", name: "ยาประสะไพล แคปซูล", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 100, trueAmu: 8.33, octDisp: 100, stockOut: 100, stockInBoxes: 1, price: 0.85 },
       { id: "H13", name: "ยาปราบชมพูทวีป แคปซูล", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 174, trueAmu: 14.50, octDisp: 0, stockOut: 66, stockInBoxes: 1, price: 0.95 },
@@ -895,7 +895,7 @@
       { id: "H18", name: "ยาเถาวัลย์เปรียง แคปซูล 500 มก.", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 1400, trueAmu: 116.67, octDisp: 126, stockOut: 44, stockInBoxes: 1, price: 0.80 },
       { id: "H19", name: "ยาแคปซูลฟ้าทะลายโจร", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 580, trueAmu: 48.33, octDisp: 50, stockOut: 140, stockInBoxes: 0, price: 0.68 },
       { id: "H20", name: "สหัสธารา แคปซูล", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 950, trueAmu: 79.17, octDisp: 0, stockOut: 90, stockInBoxes: 0, price: 0.90 },
-      { id: "H21", name: "เพชรสังฆาต 60เม็ด/กระปุก (รวมรหัสซ้ำ)", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 60, fy69Disp: 440, trueAmu: 36.67, octDisp: 0, stockOut: 120, stockInBoxes: 11, price: 0.92 },
+      { id: "H21", name: "เพชรสังฆาต 60เม็ด/กระปุก", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 60, fy69Disp: 440, trueAmu: 36.67, octDisp: 0, stockOut: 120, stockInBoxes: 11, price: 0.92 },
       { id: "H22", name: "ยาหอมนวโกฐ (Clearance ปี 69)", cat: "ยาสมุนไพร", unit: "ขวด", packSize: 100, fy69Disp: 300, trueAmu: 0, octDisp: 0, stockOut: 0, stockInBoxes: 0, price: 0.50 },
 
       // ยาแผนปัจจุบัน (95 รายการสุทธิ)
@@ -922,7 +922,7 @@
       { id: "D21", name: "Clopidogrel tab 75 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 100, fy69Disp: 3285, trueAmu: 273.75, octDisp: 520, stockOut: 110, stockInBoxes: 0, price: 3.00 },
       { id: "D22", name: "Clotrimazole 1% 15 gm", cat: "ยาแผนปัจจุบัน", unit: "หลอด", packSize: 1, fy69Disp: 92, trueAmu: 7.67, octDisp: 6, stockOut: 5, stockInBoxes: 0, price: 15.00 },
       { id: "D23", name: "Clotrimazole vag tab 100 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 100, fy69Disp: 24, trueAmu: 2.00, octDisp: 0, stockOut: 6, stockInBoxes: 0, price: 1.67 },
-      { id: "D24", name: "Colchicine 0.6 mg (รวมรหัสซ้ำ)", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 100, fy69Disp: 1060, trueAmu: 88.33, octDisp: 0, stockOut: 330, stockInBoxes: 0, price: 0.33 },
+      { id: "D24", name: "Colchicine 0.6 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 100, fy69Disp: 1060, trueAmu: 88.33, octDisp: 0, stockOut: 330, stockInBoxes: 0, price: 0.33 },
       { id: "D25", name: "D5N IN 1000 ml", cat: "ยาแผนปัจจุบัน", unit: "ขวด", packSize: 1, fy69Disp: 0, trueAmu: 0, octDisp: 0, stockOut: 2, stockInBoxes: 0, price: 29.50 },
       { id: "D26", name: "D5N/2 IN 500 ml", cat: "ยาแผนปัจจุบัน", unit: "ขวด", packSize: 1, fy69Disp: 0, trueAmu: 0, octDisp: 0, stockOut: 3, stockInBoxes: 0, price: 25.00 },
       { id: "D27", name: "D5N/3 IN 500 ml", cat: "ยาแผนปัจจุบัน", unit: "ขวด", packSize: 1, fy69Disp: 0, trueAmu: 0, octDisp: 0, stockOut: 2, stockInBoxes: 0, price: 25.00 },
@@ -965,7 +965,7 @@
       { id: "D64", name: "Loratadine tab 10 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 1320, trueAmu: 110.00, octDisp: 80, stockOut: 500, stockInBoxes: 0, price: 0.38 },
       { id: "D65", name: "Losartan Potassium tab 50 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 30, fy69Disp: 73890, trueAmu: 6157.50, octDisp: 5625, stockOut: 2225, stockInBoxes: 37, price: 0.71 },
       { id: "D66", name: "Manidipine tab 20 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 24924, trueAmu: 2077.00, octDisp: 2210, stockOut: 235, stockInBoxes: 5, price: 1.20 },
-      { id: "D67", name: "Metformin HCl 500 mg (รวม 2 รหัสซ้ำ)", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 121705, trueAmu: 10142.08, octDisp: 7120, stockOut: 4945, stockInBoxes: 14, price: 0.20 },
+      { id: "D67", name: "Metformin HCl 500 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 121705, trueAmu: 10142.08, octDisp: 7120, stockOut: 4945, stockInBoxes: 14, price: 0.20 },
       { id: "D68", name: "Milk of Magnesia 240 ml", cat: "ยาแผนปัจจุบัน", unit: "ขวด", packSize: 1, fy69Disp: 95, trueAmu: 7.92, octDisp: 8, stockOut: 6, stockInBoxes: 20, price: 29.96 },
       { id: "D69", name: "Multivitamin syr", cat: "ยาแผนปัจจุบัน", unit: "ขวด", packSize: 1, fy69Disp: 27, trueAmu: 2.25, octDisp: 0, stockOut: 5, stockInBoxes: 0, price: 12.50 },
       { id: "D70", name: "Multivitamin tab", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 1000, fy69Disp: 895, trueAmu: 74.58, octDisp: 0, stockOut: 0, stockInBoxes: 1, price: 0.27 },
@@ -986,11 +986,11 @@
       { id: "D85", name: "Roxithromycin tab 150 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 50, trueAmu: 4.17, octDisp: 0, stockOut: 60, stockInBoxes: 0, price: 1.15 },
       { id: "D86", name: "Silver sulfadiazine 1% cream", cat: "ยาแผนปัจจุบัน", unit: "หลอด", packSize: 1, fy69Disp: 27, trueAmu: 2.25, octDisp: 11, stockOut: 7, stockInBoxes: 0, price: 28.00 },
       { id: "D87", name: "Simethicone tab 80 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 700, trueAmu: 58.33, octDisp: 50, stockOut: 260, stockInBoxes: 0, price: 0.39 },
-      { id: "D88", name: "Simvastatin tab 20 mg (รวม 2 รหัสซ้ำ)", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 100, fy69Disp: 57280, trueAmu: 4773.33, octDisp: 4670, stockOut: 1300, stockInBoxes: 30, price: 0.48 },
+      { id: "D88", name: "Simvastatin tab 20 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 100, fy69Disp: 57280, trueAmu: 4773.33, octDisp: 4670, stockOut: 1300, stockInBoxes: 30, price: 0.48 },
       { id: "D89", name: "Spironolactone tab 25 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 1970, trueAmu: 164.17, octDisp: 260, stockOut: 215, stockInBoxes: 0, price: 0.82 },
       { id: "D90", name: "Tolperisone HCl tab 50 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 1460, trueAmu: 121.67, octDisp: 50, stockOut: 750, stockInBoxes: 0, price: 0.33 },
       { id: "D91", name: "Tramadol cap 50 mg", cat: "ยาแผนปัจจุบัน", unit: "แคปซูล", packSize: 500, fy69Disp: 580, trueAmu: 48.33, octDisp: 20, stockOut: 440, stockInBoxes: 0, price: 0.34 },
-      { id: "D92", name: "Triamcinolone cream (รวมขนาด 5g+15g)", cat: "ยาแผนปัจจุบัน", unit: "หลอด", packSize: 1, fy69Disp: 102, trueAmu: 8.50, octDisp: 4, stockOut: 6, stockInBoxes: 20, price: 16.00 },
+      { id: "D92", name: "Triamcinolone cream", cat: "ยาแผนปัจจุบัน", unit: "หลอด", packSize: 1, fy69Disp: 102, trueAmu: 8.50, octDisp: 4, stockOut: 6, stockInBoxes: 20, price: 16.00 },
       { id: "D93", name: "Triamcinolone lotion 0.1%", cat: "ยาแผนปัจจุบัน", unit: "ขวด", packSize: 1, fy69Disp: 37, trueAmu: 3.08, octDisp: 8, stockOut: 4, stockInBoxes: 0, price: 12.84 },
       { id: "D94", name: "Triamcinolone oral 0.1%", cat: "ยาแผนปัจจุบัน", unit: "ซอง", packSize: 100, fy69Disp: 47, trueAmu: 3.92, octDisp: 1, stockOut: 29, stockInBoxes: 0, price: 3.00 },
       { id: "D95", name: "Vitamin BCO tab", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 1000, fy69Disp: 26135, trueAmu: 2177.92, octDisp: 1570, stockOut: 620, stockInBoxes: 3, price: 0.28 },
@@ -999,6 +999,18 @@
       { id: "C01", name: "ENAF-150 (ยาฉีดคุมกำเนิด)", cat: "เวชภัณฑ์คุมกำเนิด", unit: "ขวด", packSize: 1, fy69Disp: 44, trueAmu: 3.67, octDisp: 4, stockOut: 6, stockInBoxes: 10, price: 10.70 },
       { id: "C02", name: "R-DEN (ยาเม็ดคุมกำเนิด)", cat: "เวชภัณฑ์คุมกำเนิด", unit: "แผง", packSize: 1, fy69Disp: 45, trueAmu: 3.75, octDisp: 3, stockOut: 15, stockInBoxes: 50, price: 10.00 }
     ];
+
+    // ฟังก์ชันทำความสะอาดชื่อยาอัตโนมัติ (ตัดข้อความระบุรหัสซ้ำออก)
+    function sanitizeDrugName(name) {
+      if (!name) return '';
+      return String(name)
+        .replace(/\s*\(รวมรหัสซ้ำ\)/g, '')
+        .replace(/\s*\(รวม\s*2\s*รหัสซ้ำ\)/g, '')
+        .replace(/\s*\(รวมขนาด\s*5g\+15g\)/g, '')
+        .replace(/\s*รวมรหัสซ้ำ/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
 
     let drugsData = [];
     let countLogs = [];
@@ -1025,7 +1037,8 @@
       const savedDrugs = localStorage.getItem('huachuad_rx_v4_drugs');
       const savedLogs = localStorage.getItem('huachuad_rx_v4_logs');
       
-      drugsData = savedDrugs ? JSON.parse(savedDrugs) : JSON.parse(JSON.stringify(DEFAULT_DRUGS));
+      const rawDrugs = savedDrugs ? JSON.parse(savedDrugs) : JSON.parse(JSON.stringify(DEFAULT_DRUGS));
+      drugsData = rawDrugs.map(d => ({ ...d, name: sanitizeDrugName(d.name) }));
       countLogs = savedLogs ? JSON.parse(savedLogs) : [];
 
       recalculateAll();
@@ -1137,6 +1150,7 @@
           if (data.drugs && data.drugs.length > 0) {
             drugsData = data.drugs.map(d => ({
               ...d,
+              name: sanitizeDrugName(d.name),
               packSize: Number(d.packSize) || 1,
               fy69Disp: Number(d.fy69Disp) || 0,
               trueAmu: Number(d.trueAmu) || 0,
@@ -1456,6 +1470,7 @@
         drugsData = JSON.parse(JSON.stringify(DEFAULT_DRUGS));
         recalculateAll();
         renderMasterTable();
+        populateManualDropdown();
         saveAllToCloudAndLocal(true);
       }
     }
@@ -1968,7 +1983,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // QR CODE SHELF LABEL GENERATOR (V4.7 PRINT-MATCHED 2-COLUMN A4)
+    // QR CODE SHELF LABEL GENERATOR (V4.8 CLEAN LABELS & 2-COLUMN A4)
     // -----------------------------------------------------------------------
     function renderQrLabels() {
       const zone = document.getElementById('label-zone-select').value;
@@ -1984,6 +1999,7 @@
       const baseUrl = window.location.href.split('?')[0];
 
       container.innerHTML = list.map(d => {
+        const displayName = sanitizeDrugName(d.name);
         return `
           <div class="qr-label-card bg-white rounded-xl p-3 border border-slate-300 shadow-sm flex items-center justify-between gap-3">
             <!-- ฝั่งซ้าย: รายละเอียดรายการยา -->
@@ -1992,7 +2008,7 @@
                 <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded ${zone === 'IN' ? 'bg-teal-100 text-teal-800' : 'bg-indigo-100 text-indigo-800'}">
                   ${zone === 'IN' ? 'คลังยาใน' : 'คลังยานอก'} • ${d.id}
                 </span>
-                <h4 class="font-bold text-sm text-slate-900 mt-1.5 line-clamp-2 leading-snug">${d.name}</h4>
+                <h4 class="font-bold text-sm text-slate-900 mt-1.5 line-clamp-2 leading-snug">${displayName}</h4>
               </div>
               <div class="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600">
                 <span>บรรจุ: <strong>1:${d.packSize}</strong></span>
@@ -2079,7 +2095,7 @@
 
     async function saveDrugModal() {
       const id = document.getElementById('edit-drug-id').value;
-      const name = document.getElementById('edit-drug-name').value.trim();
+      const name = sanitizeDrugName(document.getElementById('edit-drug-name').value.trim());
       if (!name) { alert('กรุณากรอกชื่อยาครับ'); return; }
 
       const cat = document.getElementById('edit-drug-cat').value;
