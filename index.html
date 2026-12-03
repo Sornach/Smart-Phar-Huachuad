@@ -1,135 +1,54 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>สอนนับยา (Sorn-Nub-Ya) V4.8 | ระบบบริหารคลังยา รพ.สต.บ้านหัวชวด (01987)</title>
-  
-  <!-- Tailwind CSS -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สอนนับยา - ระบบบริหารคลังยาและเวชภัณฑ์ รพ.สต.บ้านหัวชวด (V4.9)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Prompt & Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- QR Code Generator Library (qrcodejs) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  
-  <!-- jsQR Library สำหรับสแกน QR Code จากกล้องและภาพถ่าย -->
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
-  
-  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
-  <!-- SheetJS (XLSX) สำหรับอ่าน/เขียนไฟล์ Excel และ CSV -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Prompt', 'Sarabun', 'sans-serif'],
-            body: ['Sarabun', 'sans-serif'],
-          },
-          colors: {
-            teal: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              200: '#99f6e4',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              800: '#115e59',
-              900: '#134e4a',
-            }
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    body { font-family: 'Sarabun', sans-serif; background-color: #f8fafc; }
+    body { font-family: 'Sarabun', sans-serif; }
     h1, h2, h3, h4, .font-heading { font-family: 'Prompt', sans-serif; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-    /* Sticky Table Header สำหรับตารางวิเคราะห์คลังหน้าแรก */
-    .sticky-table-container {
-      max-height: 72vh;
-      overflow: auto;
-      position: relative;
-    }
-    .sticky-table-container thead th {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.08);
-    }
-
-    /* ป้องกัน qrcode.js แสดงเบิ้ล 2 อัน (ซ่อน canvas เหลือเฉพาะ img 1 อันคมชัด) */
-    .qr-box canvas {
-      display: none !important;
-    }
-    .qr-box img {
-      display: block !important;
-      width: 96px !important;
-      height: 96px !important;
-      image-rendering: pixelated;
-    }
+    .tab-active { border-bottom: 3px solid #ffffff; color: #ffffff; font-weight: 600; }
 
     @media print {
       @page {
         size: A4 portrait;
         margin: 8mm;
       }
-      body {
-        background: white !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      body * { visibility: hidden; }
-      #print-area, #print-area * { visibility: visible; }
+      body { background: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print { display: none !important; }
+      #view-labels { display: block !important; padding: 0 !important; margin: 0 !important; }
       #print-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white !important;
-        padding: 0 !important;
-        margin: 0 !important;
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
-        gap: 4mm !important;
+        gap: 6mm !important;
+        width: 100% !important;
       }
-      .no-print { display: none !important; }
       .qr-label-card {
+        border: 1.5px solid #1e293b !important;
+        border-radius: 6px !important;
+        padding: 4mm !important;
         break-inside: avoid;
         page-break-inside: avoid;
-        border: 1.5px solid #94a3b8 !important;
         box-shadow: none !important;
-        padding: 3.5mm !important;
+        background: #ffffff !important;
       }
-      .qr-box img {
-        width: 92px !important;
-        height: 92px !important;
+      .qr-box img, .qr-box canvas {
+        width: 24mm !important;
+        height: 24mm !important;
       }
     }
 
-    .tab-active {
-      border-bottom: 3px solid #0d9488;
-      color: #0f766e;
-      font-weight: 600;
-      background-color: #f0fdfa;
-    }
-
-    @keyframes scanline {
+    @keyframes scanLine {
       0% { top: 10%; }
       50% { top: 88%; }
       100% { top: 10%; }
@@ -139,29 +58,27 @@
       left: 8%;
       right: 8%;
       height: 2px;
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981, 0 0 16px #10b981;
-      animation: scanline 2.2s infinite ease-in-out;
+      background: #14b8a6;
+      box-shadow: 0 0 8px #14b8a6;
+      animation: scanLine 2.2s infinite ease-in-out;
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
 
-  <!-- แถบแจ้งเตือนหากเปิดผ่านแอป Line / Facebook In-App Browser -->
-  <div id="in-app-browser-banner" class="hidden bg-amber-500 text-slate-950 px-4 py-3 text-sm font-heading shadow-md">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+  <!-- In-App Browser Warning Banner (LINE / Facebook) -->
+  <div id="in-app-browser-banner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-xs font-medium no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 text-slate-900"></i>
-        <span><strong>ตรวจพบการเปิดผ่านแอป Line/โซเชียล:</strong> มือถือจะบล็อกกล้องสแกน QR Code กรุณากดจุด 3 จุดมุมขวาบน แล้วเลือก <strong>"เปิดด้วยเบราว์เซอร์เริ่มต้น (Chrome / Safari)"</strong></span>
+        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+        <span>คุณกำลังเปิดผ่านแอป LINE/Facebook ซึ่งอาจบล็อกกล้องสแกน QR — แนะนำให้กดจุด 3 จุดมุมขวาบน แล้วเลือก <strong>"เปิดในเบราว์เซอร์เริ่มต้น (Chrome / Safari)"</strong></span>
       </div>
-      <button onclick="copyCurrentUrl()" class="bg-slate-900 text-white px-3 py-1.5 rounded-lg text-xs font-medium shrink-0">
-        คัดลอกลิงก์ไปเปิดใน Chrome/Safari
-      </button>
+      <button onclick="copyCurrentUrl()" class="bg-slate-900 text-white px-3 py-1 rounded-md text-[11px] font-bold">คัดลอกลิงก์</button>
     </div>
   </div>
 
   <!-- Top Navigation Header -->
-  <header class="bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 text-white shadow-lg sticky top-0 z-40 no-print">
+  <header class="bg-gradient-to-r from-teal-900 via-teal-800 to-cyan-900 text-white shadow-lg sticky top-0 z-40 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
         <div class="flex items-center gap-3">
@@ -170,225 +87,201 @@
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-lg sm:text-xl font-bold tracking-tight">สอนนับยา (Sorn-Nub-Ya)</h1>
-              <span class="text-xs bg-emerald-500/30 border border-emerald-300/40 text-emerald-100 px-2 py-0.5 rounded-full font-medium">V4.8 Clean Labels</span>
+              <h1 class="text-xl font-bold tracking-tight">สอนนับยา</h1>
+              <span class="text-xs bg-teal-500/30 border border-teal-300/40 text-teal-100 px-2.5 py-0.5 rounded-full font-medium">รพ.สต.บ้านหัวชวด (01987)</span>
+              <button id="cloud-status-btn" onclick="openCloudSyncModal()" class="text-[11px] bg-slate-900/50 hover:bg-slate-900/80 border border-teal-400/40 text-teal-100 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 transition">
+                <span id="cloud-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span id="cloud-status-text">ยังไม่เชื่อม Google Sheets</span>
+              </button>
             </div>
-            <p class="text-xs text-teal-100/90 mt-0.5">ระบบบริหารคลังยาและตรวจนับเวชภัณฑ์ด้วย QR Code | รพ.สต.บ้านหัวชวด (01987)</p>
+            <p class="text-xs text-teal-100/85 mt-0.5">ระบบบริหารคลังยา 2 คลัง • คำนวณเบิก Min-Max • สแกน QR Code ตรวจนับสต็อก (V4.9)</p>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openCloudSyncModal()" id="btn-cloud-status" class="bg-teal-950/60 hover:bg-teal-950 border border-teal-500/40 px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
-            <span id="cloud-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-            <span id="cloud-status-text">ยังไม่เชื่อม Google Sheets</span>
+        <div class="flex items-center gap-2 self-start md:self-auto flex-wrap">
+          <button id="btn-pull-cloud" onclick="syncPullFromCloud(true)" class="hidden bg-sky-500 hover:bg-sky-400 text-slate-950 font-heading font-semibold text-xs px-3 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> ดึงยอดล่าสุดจาก Cloud
           </button>
-
-          <button onclick="syncPullFromCloud(true)" id="btn-pull-cloud" class="hidden bg-sky-600 hover:bg-sky-500 text-white text-xs font-heading font-medium px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-sm" title="ดึงข้อมูลล่าสุดจาก Google Sheets">
-            <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> ดึงยอดล่าสุด
-          </button>
-
-          <button onclick="saveAllToCloudAndLocal(true)" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-heading font-medium px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm border border-teal-400/30">
-            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> บันทึก & ซิงค์
+          <button onclick="exportRequisitionExcel()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-heading font-semibold text-xs px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i> ส่งออกใบเบิกยา (Excel)
           </button>
         </div>
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="flex overflow-x-auto border-t border-teal-700/60 bg-teal-950/30 -mx-4 px-4 sm:mx-0 sm:px-0 sm:rounded-t-lg">
-        <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="tab-btn tab-active flex items-center gap-2 px-4 py-3 text-sm whitespace-nowrap transition">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 1. วิเคราะห์คลัง & คำนวณยอดเบิก
+      <nav class="flex space-x-6 overflow-x-auto text-sm border-t border-white/15 pt-1">
+        <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="tab-active py-2.5 px-1 whitespace-nowrap flex items-center gap-1.5 text-teal-100 hover:text-white transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> 1. แดชบอร์ด & คำนวณเบิก
         </button>
-        <button onclick="switchTab('import')" id="tab-btn-import" class="tab-btn text-teal-100 hover:text-white flex items-center gap-2 px-4 py-3 text-sm whitespace-nowrap transition">
-          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> 2. นำเข้าไฟล์ รบ 301 (JHCIS เต็มฉบับ)
+        <button onclick="switchTab('import')" id="tab-btn-import" class="py-2.5 px-1 whitespace-nowrap flex items-center gap-1.5 text-teal-100 hover:text-white transition">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> 2. นำเข้าไฟล์ รบ 301 (JHCIS)
         </button>
-        <button onclick="switchTab('scanner')" id="tab-btn-scanner" class="tab-btn text-teal-100 hover:text-white flex items-center gap-2 px-4 py-3 text-sm whitespace-nowrap transition">
-          <i data-lucide="scan-line" class="w-4 h-4"></i> 3. นับคลัง QR Code (Blind Count)
+        <button onclick="switchTab('scanner')" id="tab-btn-scanner" class="py-2.5 px-1 whitespace-nowrap flex items-center gap-1.5 text-teal-100 hover:text-white transition">
+          <i data-lucide="scan-line" class="w-4 h-4"></i> 3. สแกน QR นับคลัง (Blind Count)
         </button>
-        <button onclick="switchTab('labels')" id="tab-btn-labels" class="tab-btn text-teal-100 hover:text-white flex items-center gap-2 px-4 py-3 text-sm whitespace-nowrap transition">
+        <button onclick="switchTab('labels')" id="tab-btn-labels" class="py-2.5 px-1 whitespace-nowrap flex items-center gap-1.5 text-teal-100 hover:text-white transition">
           <i data-lucide="qr-code" class="w-4 h-4"></i> 4. พิมพ์ป้าย QR หน้าชั้นยา
         </button>
-        <button onclick="switchTab('master')" id="tab-btn-master" class="tab-btn text-teal-100 hover:text-white flex items-center gap-2 px-4 py-3 text-sm whitespace-nowrap transition">
-          <i data-lucide="database" class="w-4 h-4"></i> 5. ฐานข้อมูล & รหัสซ้ำปี 69
+        <button onclick="switchTab('master')" id="tab-btn-master" class="py-2.5 px-1 whitespace-nowrap flex items-center gap-1.5 text-teal-100 hover:text-white transition">
+          <i data-lucide="database" class="w-4 h-4"></i> 5. ฐานข้อมูลยา & ตัดรหัสซ้ำ
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content Container -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- ===================================================================== -->
     <!-- TAB 1: DASHBOARD & REQUISITION CALCULATOR -->
     <!-- ===================================================================== -->
     <section id="view-dashboard" class="space-y-6">
-      <!-- KPI Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div onclick="filterByStatus('critical')" class="cursor-pointer bg-white rounded-xl p-5 shadow-sm border border-rose-200 hover:shadow-md transition">
-          <div class="flex justify-between items-start">
-            <div>
-              <p class="text-xs font-heading font-semibold uppercase tracking-wider text-rose-600">วิกฤตเสี่ยงขาด (&lt; 0.75 ด.)</p>
-              <h3 class="text-3xl font-bold text-slate-900 mt-1" id="kpi-critical">0 รายการ</h3>
-              <p class="text-xs text-slate-500 mt-1">คลิกเพื่อกรองรายการต้องเบิกด่วน &rarr;</p>
-            </div>
-            <div class="bg-rose-50 p-3 rounded-xl text-rose-600">
-              <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-            </div>
+      
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div onclick="filterByStatus('critical')" class="cursor-pointer bg-white rounded-xl p-4 shadow-sm border-l-4 border-rose-500 hover:shadow-md transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-rose-600 uppercase">เสี่ยงขาด / ต้องเบิกด่วน</span>
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
           </div>
+          <p id="kpi-critical" class="text-2xl font-bold text-slate-900 mt-1">0 รายการ</p>
+          <p class="text-[11px] text-slate-500 mt-1">คงเหลือใช้ได้ &lt; 0.75 เดือน</p>
         </div>
 
-        <div onclick="filterByStatus('optimal')" class="cursor-pointer bg-white rounded-xl p-5 shadow-sm border border-emerald-200 hover:shadow-md transition">
-          <div class="flex justify-between items-start">
-            <div>
-              <p class="text-xs font-heading font-semibold uppercase tracking-wider text-emerald-600">สำรองเหมาะสม (0.75 - 3.0 ด.)</p>
-              <h3 class="text-3xl font-bold text-slate-900 mt-1" id="kpi-optimal">0 รายการ</h3>
-              <p class="text-xs text-slate-500 mt-1">มูลค่าคงคลังรวม: <span id="kpi-total-value" class="font-semibold text-slate-700">฿0</span></p>
-            </div>
-            <div class="bg-emerald-50 p-3 rounded-xl text-emerald-600">
-              <i data-lucide="check-circle-2" class="w-6 h-6"></i>
-            </div>
+        <div onclick="filterByStatus('optimal')" class="cursor-pointer bg-white rounded-xl p-4 shadow-sm border-l-4 border-emerald-500 hover:shadow-md transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-emerald-600 uppercase">สต็อกเหมาะสม</span>
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
           </div>
+          <p id="kpi-optimal" class="text-2xl font-bold text-slate-900 mt-1">0 รายการ</p>
+          <p class="text-[11px] text-slate-500 mt-1">สำรอง 0.75 – 3.0 เดือน</p>
         </div>
 
-        <div onclick="filterByStatus('overstock')" class="cursor-pointer bg-white rounded-xl p-5 shadow-sm border border-amber-200 hover:shadow-md transition">
-          <div class="flex justify-between items-start">
-            <div>
-              <p class="text-xs font-heading font-semibold uppercase tracking-wider text-amber-600">ล้นคลัง (&gt; 3.0 เดือน)</p>
-              <h3 class="text-3xl font-bold text-slate-900 mt-1" id="kpi-overstock">0 รายการ</h3>
-              <p class="text-xs text-slate-500 mt-1">คลิกเพื่อดูรายการงดเบิก/กระจายออก &rarr;</p>
-            </div>
-            <div class="bg-amber-50 p-3 rounded-xl text-amber-600">
-              <i data-lucide="package-plus" class="w-6 h-6"></i>
-            </div>
+        <div onclick="filterByStatus('overstock')" class="cursor-pointer bg-white rounded-xl p-4 shadow-sm border-l-4 border-amber-500 hover:shadow-md transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-amber-600 uppercase">ล้นคลัง (Overstock)</span>
+            <i data-lucide="package-plus" class="w-4 h-4 text-amber-500"></i>
           </div>
+          <p id="kpi-overstock" class="text-2xl font-bold text-slate-900 mt-1">0 รายการ</p>
+          <p class="text-[11px] text-slate-500 mt-1">สำรองเกิน 3.0 เดือน</p>
         </div>
 
-        <div onclick="filterByStatus('deadstock')" class="cursor-pointer bg-white rounded-xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition">
-          <div class="flex justify-between items-start">
-            <div>
-              <p class="text-xs font-heading font-semibold uppercase tracking-wider text-slate-500">ไม่เคลื่อนไหว / Clearance</p>
-              <h3 class="text-3xl font-bold text-slate-900 mt-1" id="kpi-deadstock">0 รายการ</h3>
-              <p class="text-xs text-slate-500 mt-1">คลิกเพื่อตรวจสอบวันหมดอายุ &rarr;</p>
-            </div>
-            <div class="bg-slate-100 p-3 rounded-xl text-slate-600">
-              <i data-lucide="archive-x" class="w-6 h-6"></i>
-            </div>
+        <div onclick="filterByStatus('deadstock')" class="cursor-pointer bg-white rounded-xl p-4 shadow-sm border-l-4 border-slate-400 hover:shadow-md transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-600 uppercase">ไม่เคลื่อนไหว (Dead)</span>
+            <i data-lucide="archive" class="w-4 h-4 text-slate-400"></i>
           </div>
+          <p id="kpi-deadstock" class="text-2xl font-bold text-slate-900 mt-1">0 รายการ</p>
+          <p class="text-[11px] text-slate-500 mt-1">ไม่มีการจ่าย / รอกระจายออก</p>
+        </div>
+
+        <div class="col-span-2 lg:col-span-1 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-teal-300">มูลค่ารวม 2 คลัง</span>
+            <i data-lucide="wallet" class="w-4 h-4 text-teal-300"></i>
+          </div>
+          <p id="kpi-total-value" class="text-2xl font-bold mt-1">฿0</p>
+          <p class="text-[11px] text-slate-300 mt-1">รวม 119 รายการสุทธิ</p>
         </div>
       </div>
 
-      <!-- Dual Warehouse Value Breakdown & Insights Banner -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 lg:col-span-1">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-slate-800 text-sm">มูลค่าคงคลัง 2 โซน vs มูลค่าจ่ายจริงเฉลี่ย/เดือน</h3>
-            <span class="text-xs text-slate-400">หน่วย: บาท</span>
-          </div>
-          <div class="h-44">
-            <canvas id="inventoryChart"></canvas>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 lg:col-span-2 flex flex-col justify-between">
+      <!-- Control Panel & Analytics -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
               <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-teal-600"></i> ผลวิเคราะห์ฐานข้อมูลปีงบ 2569 (รวมรหัสยาซ้ำ & ตัดรายการ Clearance แล้ว)
+                <i data-lucide="sliders" class="w-4 h-4 text-teal-600"></i> ตั้งค่าสูตรคำนวณอัตราการใช้ (AMU) และเกณฑ์ Min-Max
               </h3>
-              <span id="last-sync-label" class="text-[11px] text-slate-400">อัปเดตล่าสุด: ข้อมูลในเครื่อง</span>
+              <button onclick="resetFilters()" class="text-xs text-teal-600 hover:underline">แสดงทุกรายการ</button>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div class="bg-rose-50/70 border border-rose-100 rounded-lg p-3">
-                <p class="font-bold text-rose-800 mb-1">🚨 ปรับเพิ่ม Rate เบิกตามฐานทั้งปี 69:</p>
-                <p class="text-slate-700 leading-relaxed">
-                  <strong>Metformin 500 mg</strong> (รวม 2 รหัส = 10,142 เม็ด/ด.), <strong>Amlodipine 5 mg</strong> (10,758 เม็ด/ด.), <strong>Losartan 50 mg</strong> (6,158 เม็ด/ด. เหลือใช้ 16 วัน!)
-                </p>
-              </div>
-              <div class="bg-sky-50/70 border border-sky-100 rounded-lg p-3">
-                <p class="font-bold text-sky-800 mb-1">📊 สรุปมูลค่า 2 คลัง ณ ปัจจุบัน:</p>
-                <p class="text-slate-700 leading-relaxed">
-                  คลังนอก: <strong id="val-out-display">฿31,110</strong> | คลังยาใน: <strong id="val-in-display">฿35,213</strong><br>
-                  อัตราหมุนเวียนรวมเฉลี่ย (MOS): <strong id="mos-avg-display">1.83</strong> เดือน
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <span>* รวมรหัสซ้ำแล้ว: Metformin, Simvastatin, Colchicine, Triamcinolone, ขมิ้นชัน, ครีมไพล, ธาตุอบเชย, มะขามป้อม, เพชรสังฆาต</span>
-          </div>
-        </div>
-      </div>
 
-      <!-- Requisition Control Panel & Filter Bar -->
-      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-100">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">ตารางวิเคราะห์อัตราใช้จริง (FY69 True AMU) & คำนวณยอดเบิก 2 คลัง</h2>
-            <p class="text-xs text-slate-500 mt-0.5">หัวตารางลอยตรึงด้านบนตลอดเวลา เลื่อนดูรายการยาได้ทันทีโดยไม่ต้องเลื่อนขึ้นลง</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">ฐานอัตราการใช้เฉลี่ย/เดือน</label>
+                <select id="param-amu-mode" onchange="recalculateAll()" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 focus:ring-2 focus:ring-teal-500 outline-none">
+                  <option value="fy69">1. เฉลี่ยทั้งปี 69 (True AMU ÷ 12)</option>
+                  <option value="hybrid" selected>2. ผสมผสาน (70% ปี 69 + 30% ล่าสุด)</option>
+                  <option value="oct69">3. อัตราจ่ายเดือนล่าสุด 100%</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">จุดสั่งเบิกขั้นต่ำ (Min - เดือน)</label>
+                <input type="number" id="param-min-months" value="1.0" step="0.25" min="0.25" max="3" onchange="recalculateAll()" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-teal-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">เพดานสำรองสูงสุด (Max - เดือน)</label>
+                <input type="number" id="param-max-months" value="2.0" step="0.25" min="0.5" max="6" onchange="recalculateAll()" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-slate-50 focus:ring-2 focus:ring-teal-500 outline-none">
+              </div>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-            <div class="flex items-center gap-1.5">
-              <label class="text-xs font-semibold text-teal-800">สูตร AMU:</label>
-              <select id="param-amu-mode" onchange="recalculateAll()" class="text-xs font-semibold border border-teal-300 rounded-lg px-2 py-1.5 bg-white text-teal-900 focus:ring-2 focus:ring-teal-500 outline-none">
-                <option value="fy69" selected>100% ฐานทั้งปีงบ 2569 (แนะนำช่วงรับงานใหม่)</option>
-                <option value="weighted">ถ่วงน้ำหนัก (70% ปีงบ 69 + 30% เดือนล่าสุด)</option>
-                <option value="oct69">100% ยอดจ่ายเดือนล่าสุด (รบ 301 ล่าสุด)</option>
+          <!-- Search & Filter Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mt-4 pt-4 border-t border-slate-100">
+            <div class="sm:col-span-5 relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="filter-search" oninput="renderTable()" placeholder="ค้นหาชื่อยา หรือรหัสยา..." class="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none">
+            </div>
+            <div class="sm:col-span-4">
+              <select id="filter-category" onchange="renderTable()" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+                <option value="ALL">ทุกหมวดหมู่ (119 รายการ)</option>
+                <option value="ยาแผนปัจจุบัน">ยาแผนปัจจุบัน (95)</option>
+                <option value="ยาสมุนไพร">ยาสมุนไพร (22)</option>
+                <option value="เวชภัณฑ์คุมกำเนิด">เวชภัณฑ์คุมกำเนิด (2)</option>
               </select>
             </div>
-            <div class="h-5 w-px bg-slate-300 hidden sm:block"></div>
-            <div class="flex items-center gap-1.5">
-              <label class="text-xs font-medium text-slate-600">จุดสั่งซื้อ (Min):</label>
-              <input type="number" id="param-min-months" value="1.0" step="0.5" min="0.5" max="6" onchange="recalculateAll()" class="w-14 text-center text-xs font-bold border border-slate-300 rounded-lg py-1 bg-white">
-              <span class="text-xs text-slate-500">ด.</span>
+            <div class="sm:col-span-3">
+              <select id="filter-status" onchange="renderTable()" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+                <option value="ALL">ทุกสถานะคงคลัง</option>
+                <option value="ORDER_NEEDED">เฉพาะรายการที่ต้องเบิก</option>
+                <option value="NEGATIVE_OUT">เฉพาะคลังนอกติดลบ</option>
+                <option value="critical">เสี่ยงขาด (&lt; 0.75 ด.)</option>
+                <option value="optimal">เหมาะสม (0.75-3 ด.)</option>
+                <option value="overstock">ล้นคลัง (&gt; 3 ด.)</option>
+                <option value="deadstock">ไม่เคลื่อนไหว</option>
+              </select>
             </div>
-            <div class="flex items-center gap-1.5">
-              <label class="text-xs font-medium text-slate-600">สำรองสูงสุด (Max):</label>
-              <input type="number" id="param-max-months" value="2.0" step="0.5" min="1" max="12" onchange="recalculateAll()" class="w-14 text-center text-xs font-bold border border-slate-300 rounded-lg py-1 bg-white">
-              <span class="text-xs text-slate-500">ด.</span>
-            </div>
-            <button onclick="exportRequisitionExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-heading font-medium px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="download" class="w-4 h-4"></i> ส่งออกใบเบิก (Excel)
-            </button>
           </div>
         </div>
 
-        <!-- Search & Filter Controls -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="relative">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-            <input type="text" id="filter-search" onkeyup="renderTable()" placeholder="ค้นหาชื่อยา / รหัสยา..." class="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none">
+        <!-- Mini Chart -->
+        <div class="lg:col-span-5 bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-slate-800 text-sm">สัดส่วนมูลค่าคงคลัง (คลังนอก vs คลังยาใน)</h3>
+            <span class="text-[11px] text-slate-400">หน่วย: บาท</span>
           </div>
+          <div class="h-36 w-full">
+            <canvas id="inventoryChart"></canvas>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+            <span>คลังนอก: <strong id="val-out-display" class="text-sky-700">฿0</strong></span>
+            <span>คลังยาใน: <strong id="val-in-display" class="text-teal-700">฿0</strong></span>
+            <span>อัตราหมุนเวียน: <strong id="mos-avg-display" class="text-slate-800">0.0</strong> ด.</span>
+          </div>
+        </div>
+      </div>
 
-          <select id="filter-category" onchange="renderTable()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-teal-500 outline-none">
-            <option value="ALL">หมวดหมู่: ทั้งหมด (119 รายการสุทธิ)</option>
-            <option value="ยาแผนปัจจุบัน">ยาแผนปัจจุบัน (95 รายการ)</option>
-            <option value="ยาสมุนไพร">ยาสมุนไพร (22 รายการ)</option>
-            <option value="เวชภัณฑ์คุมกำเนิด">เวชภัณฑ์คุมกำเนิด (2 รายการ)</option>
-          </select>
-
-          <select id="filter-status" onchange="renderTable()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-teal-500 outline-none">
-            <option value="ALL">สถานะสต็อก: แสดงทั้งหมด</option>
-            <option value="ORDER_NEEDED">เฉพาะรายการที่ "ต้องเบิกเพิ่ม" (Order &gt; 0)</option>
-            <option value="critical">วิกฤตเสี่ยงขาด (&lt; 0.75 เดือน)</option>
-            <option value="optimal">สำรองเหมาะสม (0.75 - 3.0 เดือน)</option>
-            <option value="overstock">ล้นคลัง (&gt; 3.0 เดือน)</option>
-            <option value="deadstock">ไม่เคลื่อนไหว / Clearance</option>
-          </select>
-
-          <button onclick="resetFilters()" class="text-xs text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg px-3 py-2 font-medium transition flex items-center justify-center gap-1.5">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> ล้างตัวกรองทั้งหมด
-          </button>
+      <!-- Main Inventory & Requisition Table -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h3 class="font-bold text-sm text-slate-800">ตารางเปรียบเทียบยอดคงเหลือ 2 คลัง และคำนวณจำนวนเบิกรายเดือน</h3>
+            <span id="last-sync-label" class="text-[11px] text-slate-500"></span>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> เสี่ยงขาด</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> เหมาะสม</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> ล้นคลัง</span>
+          </div>
         </div>
 
-        <!-- Main Inventory Table (Sticky Header Enabled) -->
-        <div class="sticky-table-container border border-slate-200 rounded-xl shadow-inner">
+        <div class="overflow-x-auto max-h-[600px]">
           <table class="min-w-full divide-y divide-slate-200 text-xs">
-            <thead class="text-slate-700 font-heading">
+            <thead class="bg-slate-100 text-slate-700 sticky top-0 z-10 shadow-sm">
               <tr>
                 <th class="px-3 py-3 text-left font-semibold bg-slate-100 border-b border-slate-300">ชื่อยา / เวชภัณฑ์</th>
                 <th class="px-2 py-3 text-center font-semibold bg-slate-100 border-b border-slate-300">บรรจุ<br><span class="text-[10px] font-normal text-slate-500">(ต่อกล่อง)</span></th>
-                <th class="px-2 py-3 text-right font-semibold bg-amber-100/95 border-b border-slate-300">จ่ายทั้งปี 69<br><span class="text-[10px] font-normal text-slate-600">(รวมรหัสซ้ำ)</span></th>
-                <th class="px-2 py-3 text-right font-semibold bg-teal-100/95 border-b border-slate-300">ใช้เฉลี่ย/ด.<br><span class="text-[10px] font-normal text-teal-800">(True AMU)</span></th>
+                <th class="px-2 py-3 text-right font-semibold bg-amber-50/80 text-amber-900 border-b border-slate-300">จ่ายทั้งปี 69<br><span class="text-[10px] font-normal text-amber-700">(รวมรหัสซ้ำ)</span></th>
+                <th class="px-2 py-3 text-right font-semibold bg-teal-50/80 text-teal-900 border-b border-slate-300">ใช้เฉลี่ย/ด.<br><span class="text-[10px] font-normal text-teal-700">(True AMU)</span></th>
                 <th class="px-2 py-3 text-right font-semibold bg-slate-100 border-b border-slate-300">คลังนอก<br><span class="text-[10px] font-normal text-slate-500">(หน่วยย่อย)</span></th>
                 <th class="px-2 py-3 text-right font-semibold bg-slate-100 border-b border-slate-300">คลังยาใน<br><span class="text-[10px] font-normal text-slate-500">(กล่อง / ย่อย)</span></th>
                 <th class="px-2 py-3 text-right font-semibold bg-slate-200 border-b border-slate-300">รวมคงคลัง<br><span class="text-[10px] font-normal text-slate-600">(หน่วยย่อย)</span></th>
@@ -405,17 +298,17 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: JHCIS DATA IMPORT (SMART NAME MATCHER) -->
+    <!-- TAB 2: JHCIS DATA IMPORT (V4.9 ANCHOR-FROM-RIGHT PARSER) -->
     <!-- ===================================================================== -->
     <section id="view-import" class="hidden space-y-6">
       <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-lg font-bold text-slate-900">นำเข้าไฟล์ รบ 301 จาก JHCIS (รองรับไฟล์ Excel เต็มฉบับ 10 คอลัมน์)</h2>
-              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full">Smart Name Matcher</span>
+              <h2 class="text-lg font-bold text-slate-900">นำเข้าไฟล์ รบ 301 จาก JHCIS (รองรับไฟล์ Excel เต็มฉบับ 10 คอลัมน์ & ตัวเลขติดลบ)</h2>
+              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full">V4.9 Anchor-From-Right</span>
             </div>
-            <p class="text-xs text-slate-500 mt-1">จับคู่ชื่อยา JHCIS ได้ครบ 100% (รวม Amlodipine 5 mg, HCTZ, ยาสมุนไพร และเวชภัณฑ์) พร้อมตรวจสอบรายการที่ไม่ตรง</p>
+            <p class="text-xs text-slate-500 mt-1">แก้ปัญหา Merged Cells ในไฟล์ .xls ของ JHCIS และรองรับยอดคงเหลือติดลบ (เช่น -860.0) ได้อย่างแม่นยำ 100%</p>
           </div>
         </div>
 
@@ -426,7 +319,7 @@
             <div>
               <span class="text-xs font-bold bg-teal-600 text-white px-2 py-0.5 rounded">โหมด 1: สิ้นเดือน (แนะนำ)</span>
               <h4 class="font-bold text-sm text-slate-900 mt-1.5">อัปเดต รบ 301 รายเดือน (คลังนอก / คลังใน)</h4>
-              <p class="text-xs text-slate-600 mt-1">อ่านช่อง <strong>"จ่าย"</strong> และ <strong>"รวม"</strong> โดยยึดคอลัมน์คงเหลือสุทธิก่อนมูลค่าเงิน ไม่สับสนกับช่องรับ/จ่าย</p>
+              <p class="text-xs text-slate-600 mt-1">อ่านช่อง <strong>"จ่าย"</strong> และ <strong>"รวม"</strong> โดยนับตำแหน่งจากท้ายแถว ข้ามเซลล์ผสานที่คลาดเคลื่อน</p>
             </div>
           </label>
 
@@ -435,7 +328,7 @@
             <div>
               <span class="text-xs font-bold bg-sky-600 text-white px-2 py-0.5 rounded">โหมด 2: ระหว่างเดือน / วันเบิก</span>
               <h4 class="font-bold text-sm text-slate-900 mt-1.5">อัปเดตเฉพาะยอดคงเหลือ ณ ปัจจุบัน</h4>
-              <p class="text-xs text-slate-600 mt-1">ใช้ตัดยอดกลางเดือน (เช่น 1 พ.ย. - 30 พ.ย.) เพื่ออัปเดตช่อง <strong>"รวม"</strong> ก่อนเดินสแกนนับคลังหรือกดออกใบเบิก</p>
+              <p class="text-xs text-slate-600 mt-1">ใช้ตัดยอดกลางเดือน (เช่น 1 พ.ย. - 3 ธ.ค.) เพื่ออัปเดตช่อง <strong>"รวม"</strong> ก่อนเดินสแกนนับคลังหรือกดออกใบเบิก</p>
             </div>
           </label>
 
@@ -701,7 +594,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: PRINT QR CODE SHELF LABELS (V4.8 CLEAN LABELS & 2-COL A4) -->
+    <!-- TAB 4: PRINT QR CODE SHELF LABELS (CLEAN LABELS & 2-COL A4) -->
     <!-- ===================================================================== -->
     <section id="view-labels" class="hidden space-y-6">
       <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 no-print">
@@ -854,7 +747,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-700 mb-1">คงเหลือคลังนอก (ย่อย)</label>
-            <input type="number" id="edit-drug-out" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+            <input type="number" id="edit-drug-out" class="w-full border border-slate-300 rounded-lg px-3 py-2">
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">คงเหลือคลังใน (กล่อง)</label>
@@ -891,7 +784,7 @@
       { id: "H14", name: "ยาพญายอครีม 5 กรัม", cat: "ยาสมุนไพร", unit: "หลอด", packSize: 1, fy69Disp: 11, trueAmu: 0.92, octDisp: 0, stockOut: 2, stockInBoxes: 0, price: 42.80 },
       { id: "H15", name: "ยามะขามแขก แคปซูล 400/500 มก.", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 130, trueAmu: 10.83, octDisp: 0, stockOut: 80, stockInBoxes: 3, price: 0.70 },
       { id: "H16", name: "ยาหญ้าดอกขาว ยาชง", cat: "ยาสมุนไพร", unit: "ห่อ", packSize: 1, fy69Disp: 12, trueAmu: 1.00, octDisp: 3, stockOut: 0, stockInBoxes: 0, price: 30.00 },
-      { id: "H17", name: "ยาหอมเทพจิตร", cat: "ยาสมุนไพร", unit: "ซอง", packSize: 1, fy69Disp: 80, trueAmu: 6.67, octDisp: 4, stockOut: 7, stockInBoxes: 0, price: 12.00 },
+      { id: "H17", name: "ยาหอมเทพจิตร", cat: "ยาสมุนไพร", unit: "ซอง", packSize: 20, fy69Disp: 80, trueAmu: 6.67, octDisp: 4, stockOut: 7, stockInBoxes: 0, price: 12.00 },
       { id: "H18", name: "ยาเถาวัลย์เปรียง แคปซูล 500 มก.", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 1400, trueAmu: 116.67, octDisp: 126, stockOut: 44, stockInBoxes: 1, price: 0.80 },
       { id: "H19", name: "ยาแคปซูลฟ้าทะลายโจร", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 580, trueAmu: 48.33, octDisp: 50, stockOut: 140, stockInBoxes: 0, price: 0.68 },
       { id: "H20", name: "สหัสธารา แคปซูล", cat: "ยาสมุนไพร", unit: "แคปซูล", packSize: 100, fy69Disp: 950, trueAmu: 79.17, octDisp: 0, stockOut: 90, stockInBoxes: 0, price: 0.90 },
@@ -963,7 +856,7 @@
       { id: "D62", name: "Lactated Ringer 1000 ml", cat: "ยาแผนปัจจุบัน", unit: "ขวด", packSize: 1, fy69Disp: 0, trueAmu: 0, octDisp: 0, stockOut: 2, stockInBoxes: 0, price: 38.00 },
       { id: "D63", name: "Lidocaine inj 2% (LBS)", cat: "ยาแผนปัจจุบัน", unit: "ไวอัล", packSize: 1, fy69Disp: 2, trueAmu: 0.17, octDisp: 2, stockOut: 0, stockInBoxes: 0, price: 20.00 },
       { id: "D64", name: "Loratadine tab 10 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 1320, trueAmu: 110.00, octDisp: 80, stockOut: 500, stockInBoxes: 0, price: 0.38 },
-      { id: "D65", name: "Losartan Potassium tab 50 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 30, fy69Disp: 73890, trueAmu: 6157.50, octDisp: 5625, stockOut: 2225, stockInBoxes: 37, price: 0.71 },
+      { id: "D65", name: "Losartan Potassium tab 50 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 300, fy69Disp: 73890, trueAmu: 6157.50, octDisp: 5625, stockOut: 2225, stockInBoxes: 37, price: 0.71 },
       { id: "D66", name: "Manidipine tab 20 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 24924, trueAmu: 2077.00, octDisp: 2210, stockOut: 235, stockInBoxes: 5, price: 1.20 },
       { id: "D67", name: "Metformin HCl 500 mg", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 500, fy69Disp: 121705, trueAmu: 10142.08, octDisp: 7120, stockOut: 4945, stockInBoxes: 14, price: 0.20 },
       { id: "D68", name: "Milk of Magnesia 240 ml", cat: "ยาแผนปัจจุบัน", unit: "ขวด", packSize: 1, fy69Disp: 95, trueAmu: 7.92, octDisp: 8, stockOut: 6, stockInBoxes: 20, price: 29.96 },
@@ -1000,7 +893,6 @@
       { id: "C02", name: "R-DEN (ยาเม็ดคุมกำเนิด)", cat: "เวชภัณฑ์คุมกำเนิด", unit: "แผง", packSize: 1, fy69Disp: 45, trueAmu: 3.75, octDisp: 3, stockOut: 15, stockInBoxes: 50, price: 10.00 }
     ];
 
-    // ฟังก์ชันทำความสะอาดชื่อยาอัตโนมัติ (ตัดข้อความระบุรหัสซ้ำออก)
     function sanitizeDrugName(name) {
       if (!name) return '';
       return String(name)
@@ -1010,6 +902,20 @@
         .replace(/\s*รวมรหัสซ้ำ/g, '')
         .replace(/\s+/g, ' ')
         .trim();
+    }
+
+    // บังคับขนาดบรรจุที่แก้ไขล่าสุด (Losartan = 300, ยาหอมเทพจิตร = 20)
+    function applyPackSizeCorrections(list) {
+      return list.map(d => {
+        const cleanName = sanitizeDrugName(d.name);
+        let updatedPack = Number(d.packSize) || 1;
+        if (d.id === 'D65' || cleanName.toLowerCase().includes('losartan')) {
+          updatedPack = 300;
+        } else if (d.id === 'H17' || cleanName.includes('ยาหอมเทพจิตร')) {
+          updatedPack = 20;
+        }
+        return { ...d, name: cleanName, packSize: updatedPack };
+      });
     }
 
     let drugsData = [];
@@ -1038,7 +944,8 @@
       const savedLogs = localStorage.getItem('huachuad_rx_v4_logs');
       
       const rawDrugs = savedDrugs ? JSON.parse(savedDrugs) : JSON.parse(JSON.stringify(DEFAULT_DRUGS));
-      drugsData = rawDrugs.map(d => ({ ...d, name: sanitizeDrugName(d.name) }));
+      drugsData = applyPackSizeCorrections(rawDrugs);
+      localStorage.setItem('huachuad_rx_v4_drugs', JSON.stringify(drugsData));
       countLogs = savedLogs ? JSON.parse(savedLogs) : [];
 
       recalculateAll();
@@ -1115,7 +1022,7 @@
       localStorage.setItem('huachuad_rx_v4_logs', JSON.stringify(countLogs));
 
       if (!gasWebAppUrl) {
-        if (showAlert) alert('บันทึกข้อมูลลงในเครื่องเรียบร้อยแล้วครับ (หากต้องการซิงค์ข้ามเครื่อง กดปุ่ม "ยังไม่เชื่อม Google Sheets" ด้านบน)');
+        if (showAlert) alert('บันทึกข้อมูลลงในเครื่องเรียบร้อยแล้วครับ');
         return;
       }
 
@@ -1131,10 +1038,10 @@
         });
         txt.innerText = 'ซิงค์ Google Sheets แล้ว';
         document.getElementById('last-sync-label').innerText = 'ซิงค์ล่าสุด: ' + new Date().toLocaleTimeString('th-TH');
-        if (showAlert) alert('บันทึกและส่งข้อมูลขึ้น Google Sheets เรียบร้อยแล้ว! มือถือสามารถเปิดดูยอดล่าสุดได้ทันทีครับ');
+        if (showAlert) alert('บันทึกและส่งข้อมูลขึ้น Google Sheets เรียบร้อยแล้ว!');
       } catch (err) {
         txt.innerText = 'ซิงค์ไม่สำเร็จ (ออฟไลน์)';
-        if (showAlert) alert('บันทึกลงเครื่องแล้ว แต่ส่งขึ้น Google Sheets ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตครับ');
+        if (showAlert) alert('บันทึกลงเครื่องแล้ว แต่ส่งขึ้น Google Sheets ไม่สำเร็จครับ');
       }
     }
 
@@ -1148,7 +1055,7 @@
         const data = await res.json();
         if (data.status === 'ok') {
           if (data.drugs && data.drugs.length > 0) {
-            drugsData = data.drugs.map(d => ({
+            const pulled = data.drugs.map(d => ({
               ...d,
               name: sanitizeDrugName(d.name),
               packSize: Number(d.packSize) || 1,
@@ -1159,6 +1066,7 @@
               stockInBoxes: Number(d.stockInBoxes) || 0,
               price: Number(d.price) || 0
             }));
+            drugsData = applyPackSizeCorrections(pulled);
             localStorage.setItem('huachuad_rx_v4_drugs', JSON.stringify(drugsData));
           } else if (pushIfEmpty) {
             await saveAllToCloudAndLocal(false);
@@ -1179,14 +1087,11 @@
         }
       } catch (err) {
         txt.innerText = 'เชื่อมต่อ Cloud ขัดข้อง';
-        if (showAlert) alert('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ กรุณาตรวจสอบสิทธิ์ Web App URL ครับ');
+        if (showAlert) alert('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ครับ');
       }
     }
 
     // -----------------------------------------------------------------------
-    // SMART NAME MATCHER & EXACT COLUMN ANCHOR PARSER
-    // -----------------------------------------------------------------------
-// -----------------------------------------------------------------------
     // V4.9 BULLETPROOF JHCIS PARSER (แก้บั๊ก Merged Cells & รองรับเลขติดลบ -860)
     // -----------------------------------------------------------------------
     function processRawRows(rows) {
@@ -1198,11 +1103,9 @@
         const cols = rows[i];
         if (!cols || cols.length < 2) continue;
 
-        // ดึงเฉพาะเซลล์ที่มีข้อมูลจริง (ตัดเซลล์ว่างที่เกิดจาก Merged Cells ออก)
         const nonEmpty = cols.map(c => String(c ?? '').trim()).filter(c => c !== '');
         if (nonEmpty.length < 2) continue;
 
-        // 1. ค้นหาชื่อยา (ข้ามเลขลำดับเช่น "5." และข้ามหัวกระดาษ)
         let rawName = '';
         let namePos = -1;
         for (let k = 0; k < Math.min(nonEmpty.length, 4); k++) {
@@ -1226,7 +1129,6 @@
 
         if (!rawName) continue;
 
-        // 2. ดึงเฉพาะช่องตัวเลขทั้งหมดที่อยู่หลังชื่อยา (รองรับเครื่องหมายลบ -860.0 และทศนิยม)
         const valueCells = nonEmpty
           .slice(namePos + 1)
           .filter(v => /^-?[\d,]+(\.\d+)?([xX][\d,]+)?$/.test(v));
@@ -1237,12 +1139,9 @@
         let remParsed = { qty: 0, pack: null };
 
         if (valueCells.length === 2) {
-          // กรณี Copy มาแค่ 2 คอลัมน์: [จ่าย, รวม]
           dispQty = parsePackFormat(valueCells[0]).qty;
           remParsed = parsePackFormat(valueCells[1]);
         } else if (valueCells.length >= 4) {
-          // ตาราง รบ 301 เต็ม 10 คอลัมน์ของ JHCIS:
-          // ลำดับจากท้ายสุด: [..., จ่าย(-4), มูลค่าจ่าย(-3), รวม(-2), มูลค่า(-1)] (ช่อง "หน่วย" เป็นตัวหนังสือจึงถูกกรองออกไปแล้ว)
           remParsed = parsePackFormat(valueCells[valueCells.length - 2]);
           if (valueCells.length >= 6) {
             dispQty = parsePackFormat(valueCells[valueCells.length - 4]).qty;
@@ -1441,7 +1340,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // OTHER CORE FUNCTIONS (UI, CALCULATOR, CAMERA, QR LABELS)
+    // CALCULATOR & UI RENDERING
     // -----------------------------------------------------------------------
     function detectInAppBrowser() {
       const ua = navigator.userAgent || navigator.vendor || window.opera;
@@ -1458,7 +1357,7 @@
 
     function resetToDefaultData() {
       if (confirm('ยืนยันรีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นของปีงบประมาณ 2569 และ ต.ค. 2569 ใช่หรือไม่?')) {
-        drugsData = JSON.parse(JSON.stringify(DEFAULT_DRUGS));
+        drugsData = applyPackSizeCorrections(JSON.parse(JSON.stringify(DEFAULT_DRUGS)));
         recalculateAll();
         renderMasterTable();
         populateManualDropdown();
@@ -1501,10 +1400,12 @@
       drugsData.forEach(d => {
         const effAmu = getEffectiveAmu(d, amuMode);
         d.effAmu = effAmu;
-        d.stockInUnits = d.stockInBoxes * d.packSize;
-        d.totalStock = d.stockOut + d.stockInUnits;
+        d.stockInUnits = Math.max(0, d.stockInBoxes) * d.packSize;
+        
+        const effectiveOut = Math.max(0, d.stockOut);
+        d.totalStock = effectiveOut + d.stockInUnits;
 
-        totalValOut += d.stockOut * d.price;
+        totalValOut += effectiveOut * d.price;
         totalValIn += d.stockInUnits * d.price;
         totalMonthlyDispVal += effAmu * d.price;
 
@@ -1598,6 +1499,7 @@
         const matchCat = cat === 'ALL' || d.cat === cat;
         let matchStatus = true;
         if (statusFilter === 'ORDER_NEEDED') matchStatus = d.orderBoxes > 0;
+        else if (statusFilter === 'NEGATIVE_OUT') matchStatus = d.stockOut < 0;
         else if (statusFilter !== 'ALL') matchStatus = d.status === statusFilter;
         return matchSearch && matchCat && matchStatus;
       });
@@ -1624,6 +1526,11 @@
 
         const mosText = d.mos === 999 ? '∞' : d.mos.toFixed(2);
         const packLabel = d.packSize > 1 ? `1:${d.packSize}` : '1:1';
+        
+        const stockOutDisplay = d.stockOut < 0 
+          ? `<span class="font-bold text-rose-600" title="ยอดติดลบใน JHCIS (รอตัดเบิกโอนคลัง)">${d.stockOut.toLocaleString()}</span>`
+          : `<span class="text-slate-700">${d.stockOut.toLocaleString()}</span>`;
+
         const inDisplay = d.packSize > 1 
           ? `<span class="font-bold text-slate-800">${d.stockInBoxes}</span> <span class="text-[10px] text-slate-400">(${d.stockInUnits.toLocaleString()})</span>`
           : `<span class="font-bold text-slate-800">${d.stockInBoxes}</span>`;
@@ -1641,7 +1548,7 @@
             <td class="px-2 py-2.5 text-center font-mono text-[11px] text-slate-600">${packLabel}</td>
             <td class="px-2 py-2.5 text-right bg-amber-50/40 text-slate-700">${d.fy69Disp.toLocaleString()}</td>
             <td class="px-2 py-2.5 text-right bg-teal-50/40 font-bold text-teal-800">${d.effAmu.toLocaleString('th-TH', { maximumFractionDigits: 1 })}</td>
-            <td class="px-2 py-2.5 text-right text-slate-700">${d.stockOut.toLocaleString()}</td>
+            <td class="px-2 py-2.5 text-right">${stockOutDisplay}</td>
             <td class="px-2 py-2.5 text-right">${inDisplay}</td>
             <td class="px-2 py-2.5 text-right bg-slate-100/70 font-bold text-slate-900">${d.totalStock.toLocaleString()}</td>
             <td class="px-2 py-2.5 text-center font-bold ${d.mos < 0.75 ? 'text-rose-600' : 'text-slate-700'}">${mosText}</td>
@@ -1974,7 +1881,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // QR CODE SHELF LABEL GENERATOR (V4.8 CLEAN LABELS & 2-COLUMN A4)
+    // QR CODE SHELF LABEL GENERATOR
     // -----------------------------------------------------------------------
     function renderQrLabels() {
       const zone = document.getElementById('label-zone-select').value;
@@ -1993,7 +1900,6 @@
         const displayName = sanitizeDrugName(d.name);
         return `
           <div class="qr-label-card bg-white rounded-xl p-3 border border-slate-300 shadow-sm flex items-center justify-between gap-3">
-            <!-- ฝั่งซ้าย: รายละเอียดรายการยา -->
             <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
               <div>
                 <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded ${zone === 'IN' ? 'bg-teal-100 text-teal-800' : 'bg-indigo-100 text-indigo-800'}">
@@ -2007,7 +1913,6 @@
               </div>
             </div>
 
-            <!-- ฝั่งขวา: QR Code ขนาดใหญ่ 96x96 px (1 อันเดียวไม่เบิ้ล) -->
             <div class="shrink-0 flex flex-col items-center justify-center">
               <div id="qr-canvas-${zone}-${d.id}" class="qr-box bg-white p-1.5 border border-slate-200 rounded-lg"></div>
             </div>
