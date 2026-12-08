@@ -886,7 +886,7 @@
       { id: "D92", name: "Triamcinolone cream", cat: "ยาแผนปัจจุบัน", unit: "หลอด", packSize: 1, fy69Disp: 102, trueAmu: 8.50, octDisp: 4, stockOut: 6, stockInBoxes: 20, price: 16.00 },
       { id: "D93", name: "Triamcinolone lotion 0.1%", cat: "ยาแผนปัจจุบัน", unit: "ขวด", packSize: 1, fy69Disp: 37, trueAmu: 3.08, octDisp: 8, stockOut: 4, stockInBoxes: 0, price: 12.84 },
       { id: "D94", name: "Triamcinolone oral 0.1%", cat: "ยาแผนปัจจุบัน", unit: "ซอง", packSize: 100, fy69Disp: 47, trueAmu: 3.92, octDisp: 1, stockOut: 29, stockInBoxes: 0, price: 3.00 },
-      { id: "D95", name: "Vitamin BCO tab", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 1000, fy69Disp: 26135, trueAmu: 2177.92, octDisp: 1570, stockOut: 620, stockInBoxes: 3, price: 0.28 },
+      { id: "D95", name: "Vitamin BCO tab", cat: "ยาแผนปัจจุบัน", unit: "เม็ด", packSize: 1000, fy69Disp: 26135, trueAmu: 2177.92, octDisp: 1570, stockOut: 620, stockInBoxes: 2, price: 0.28 },
 
       // เวชภัณฑ์คุมกำเนิด (2 รายการ)
       { id: "C01", name: "ENAF-150 (ยาฉีดคุมกำเนิด)", cat: "เวชภัณฑ์คุมกำเนิด", unit: "ขวด", packSize: 1, fy69Disp: 44, trueAmu: 3.67, octDisp: 4, stockOut: 6, stockInBoxes: 10, price: 10.70 },
@@ -1207,8 +1207,13 @@
     }
 
     function findBestDrugMatch(rawName) {
-      const cleanStr = rawName
-        .toLowerCase()
+      const lowerRaw = rawName.toLowerCase();
+      // ดักจับ Vitamin BCO ตรงตัว ไม่ให้ไปชนกับ Multivitamin
+      if (lowerRaw.includes('bco') || lowerRaw.includes('b-co') || lowerRaw.includes('b co')) {
+        return drugsData.find(d => d.id === 'D95') || null;
+      }
+
+      const cleanStr = lowerRaw
         .replace(/\(.*?\)/g, ' ')
         .replace(/\b(tab|cap|syr|inj|cream|susp|soln|oint|lotion|spirit|drops|vag|dry|oral|eye|balm|mg|ml|gm|g|in|hcl|potassium)\b/g, ' ')
         .replace(/(500\s*มก\.|120\s*ซีซี|แคปซูล|เม็ด|ขวด|หลอด|ซอง)/g, ' ')
